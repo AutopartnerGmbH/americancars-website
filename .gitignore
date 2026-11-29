@@ -1,2 +1,11 @@
 .next
 node_modules
+
+.env
+.env.*
+!.env.example
+.vercel
+*.pem
+*.key
+.DS_Store
+npm-debug.log*

@@ -59,7 +59,7 @@ section.rev .eyebrow{display:block;text-align:center}
 .hero-chip{font-weight:600}
 @media (max-width:900px){.hero2 h1{font-size:clamp(26px,7.4vw,38px)}.head h2,.svc h2,.ank h2,.fin h2,.post h2,.contact h2{font-size:clamp(22px,6vw,30px)}}
 footer .seo{padding-top:36px;padding-bottom:32px;border-top:1px solid var(--line)}
-footer .seo h4{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+footer .seo h2{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 footer .seo p{margin:0 0 16px;max-width:760px;font-size:13.5px;line-height:1.7}
 footer .seo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
 footer .seo li a{display:block;padding:6px 12px;border:1px solid var(--line);font-size:12.5px;color:var(--mut);transition:border-color .2s,color .2s}
@@ -274,3 +274,10 @@ html,body{overflow-x:clip}
 /* Startbild bleibt beim Scrollen stehen (flüssig, ohne JS pro Bild) */
 .h3-img.fx{clip-path:inset(0)}
 .h3-img.fx img{position:fixed;left:0;top:var(--hx-top);width:100%;height:var(--hx-h)}
+
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--yellow);color:#151618;font-weight:700;padding:12px 18px;transition:top .15s}
+.skip:focus{top:12px;outline:3px solid #fff;outline-offset:2px}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow)!important;outline-offset:2px}
+main:focus{outline:none}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.fhint{margin:0;font-size:13px;color:var(--mut)}

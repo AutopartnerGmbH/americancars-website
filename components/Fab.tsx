@@ -12,10 +12,10 @@ export default function Fab() {
     return () => window.removeEventListener('scroll', on);
   }, []);
   return (
-    <div className={'fab' + (show ? ' show' : '')}>
+    <aside className={'fab' + (show ? ' show' : '')} aria-label='Schnellkontakt'>
       <a className='fab-w' href={`https://wa.me/${site.whatsapp}`} target='_blank' rel='noopener noreferrer' aria-label='Per WhatsApp schreiben' tabIndex={show ? 0 : -1} dangerouslySetInnerHTML={{ __html: chatSvg }} />
       <a className='fab-m' href={`mailto:${site.mail}`} aria-label={`E-Mail schreiben: ${site.mail}`} tabIndex={show ? 0 : -1} dangerouslySetInnerHTML={{ __html: mailSvg }} />
       <a className='fab-c' href={`tel:${site.phoneTel}`} aria-label={`Anrufen: ${site.phone}`} tabIndex={show ? 0 : -1} dangerouslySetInnerHTML={{ __html: phoneSvg }} />
-    </div>
+    </aside>
   );
 }

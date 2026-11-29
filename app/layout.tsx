@@ -16,6 +16,7 @@ import ScrollProgress from '@/components/ScrollProgress';
 import FormsInit from '@/components/FormsInit';
 import Consent from '@/components/Consent';
 import Reveal from '@/components/Reveal';
+import { ldJson } from '@/lib/safeJson';
 
 const live = process.env.NEXT_PUBLIC_LIVE === '1';
 
@@ -68,9 +69,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang='de'>
       <head>
-        <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
       </head>
       <body>
+        <a className='skip' href='#top'>Zum Inhalt springen</a>
         <ScrollProgress />
         <Notice />
         <Reveal />

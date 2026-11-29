@@ -109,7 +109,8 @@ export default function Home() {
           <h3>Fahrzeug zum Ankauf anbieten</h3>
           <div className='r2'><label className='f'>Marke<input type='text' name='marke' /></label><label className='f'>Modell<input type='text' name='modell' /></label></div>
           <div className='r2'><label className='f'>Erstzulassung<input type='text' name='ez' placeholder='MM/JJJJ' /></label><label className='f'>Kilometerstand<input type='text' name='km' /></label></div>
-          <label className='f'>Fotos (Front, Heck, Innenraum, Tacho)<input type='file' name='fotos' accept='image/*' multiple /></label>
+          <label className='f'>Fotos (Front, Heck, Innenraum, Tacho)<input type='file' name='fotos' accept='image/jpeg,image/png,image/webp,image/heic' multiple /></label>
+          <p className='fhint'>Bis zu 6 Fotos, zusammen max. 4 MB. Bei größeren Bildern senden wir Ihnen gern den WhatsApp-Weg.</p>
           <div className='r2'><label className='f'>Name<input type='text' name='name' autoComplete='name' /></label><label className='f'>Telefon oder E-Mail<input type='text' name='kontakt' /></label></div>
           <button className='btn' type='submit'>Angebot anfordern</button>
           <p className='ok' role='status'></p>

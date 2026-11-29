@@ -1,3 +1,4 @@
+import { ldJson } from '@/lib/safeJson';
 export const faqs: [string, string][] = [
   ['Kann ich ein Fahrzeug direkt aus den USA oder Kanada importieren lassen?', 'Ja. Wir kümmern uns um die Fahrzeugprüfung durch unsere Partner in den USA und Kanada, den Transport, die Verzollung, die Umrüstung und die Abnahme beim TÜV in Hagen. Danach kann das Fahrzeug nach deutschem Standard zugelassen werden.'],
   ['Bekomme ich zu Ihren Fahrzeugen einen Carfax-Bericht?', 'Ja. Zu unseren importierten Fahrzeugen aus den USA und Kanada erhalten Sie nach Ihrer Anfrage bei uns den Carfax-Bericht kostenlos. Alle importierten Fahrzeuge bei uns haben eine unfallfreie Carfax-Historie. Pauschale Abfragen für beliebige andere Fahrzeuge bieten wir nicht an.'],
@@ -29,7 +30,7 @@ export default function Faq() {
         </div>
         <p className='faqmore'>Ihre Frage fehlt? <a href='/kontakt'>Schreiben Sie uns</a> oder rufen Sie an.</p>
       </div>
-      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     </section>
   );
 }

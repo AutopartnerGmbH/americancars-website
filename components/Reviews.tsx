@@ -90,7 +90,7 @@ export async function RatingChip() {
   const rating = data?.rating ? data.rating.toFixed(1).replace('.', ',') : '4,8';
   const total = data?.user_ratings_total ?? 140;
   return (
-    <a className='ratechip' href='#bewertungen' aria-label={`Google-Bewertung ${rating} von 5`}>
+    <a className='ratechip' href='#bewertungen' aria-label={`${rating} ${data ? `${total} Bewertungen` : `über ${total} Bewertungen`} – Google-Bewertung von 5 Sternen`}>
       {G}
       <b>{rating}</b>
       <span className='gst'>{stars(5)}</span>

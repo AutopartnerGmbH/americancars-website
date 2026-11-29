@@ -1,4 +1,5 @@
 import { BASE } from '@/lib/url';
+import { ldJson } from '@/lib/safeJson';
 
 export function crumbs(items: [string, string][]) {
   return {
@@ -14,5 +15,5 @@ export function crumbs(items: [string, string][]) {
 }
 
 export default function JsonLd({ data }: { data: object | object[] }) {
-  return <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: ldJson(data) }} />;
 }

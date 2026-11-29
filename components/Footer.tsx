@@ -41,7 +41,7 @@ export default function Footer() {
       <div className='wrap map'>
         {cols.map(([h, links]) => (
           <div key={h}>
-            <h4>{h}</h4>
+            <h2>{h}</h2>
             <ul>
               {links.map(([l, href]) => (
                 <li key={l}><a href={href}>{l}</a></li>
@@ -51,7 +51,7 @@ export default function Footer() {
         ))}
       </div>
       <div className='wrap seo'>
-        <h4>Häufig gesucht</h4>
+        <h2>Häufig gesucht</h2>
         <p>
           Autopartner GmbH – American Cars in Hagen: US-Fahrzeuge kaufen, importieren und umrüsten, KFZ-Meisterwerkstatt für alle Marken und Prüfstützpunkt des TÜV NORD. Zu uns kommen Kunden aus Hagen, Wetter, Herdecke, Iserlohn, Dortmund und dem gesamten Ruhrgebiet.
         </p>

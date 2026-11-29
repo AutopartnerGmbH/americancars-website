@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ldJson } from '@/lib/safeJson';
 
 export const metadata: Metadata = {
   title: 'Umzugsgut: Auto aus den USA importieren',
@@ -51,7 +52,7 @@ export default function Umzugsgut() {
 {faq.map(([q, a]) => (
 <details key={q} className='pfaq'><summary>{q}</summary><p>{a}</p></details>
 ))}
-<script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) }} />
+<script type='application/ld+json' dangerouslySetInnerHTML={{ __html: ldJson({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) }} />
 <p className='cta2'><a className='link' href='/#werkstatt'>Umzugsgut anfragen</a></p>
 </article>
 </div></section>
