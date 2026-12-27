@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { site } from '@/lib/site';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -84,6 +85,40 @@ export async function POST(req: Request) {
       html,
       attachments,
     });
+
+    // Bestätigung an den Kunden, nur wenn eine gültige E-Mail-Adresse angegeben wurde.
+    // Bewusst ohne Links und ohne Texte aus dem Formular (kein Missbrauch als Spam-Weiterleitung).
+    const customer = [get('email'), kontakt].find((v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+    if (customer) {
+      try {
+        await transport.sendMail({
+          from: `"Autopartner American Cars" <${user}>`,
+          to: customer,
+          replyTo: user,
+          subject: 'Ihre Anfrage bei Autopartner American Cars ist eingegangen',
+          text: [
+            'Guten Tag,',
+            '',
+            'vielen Dank für Ihre Anfrage. Sie ist bei uns eingegangen, wir melden uns schnellstmöglich bei Ihnen.',
+            '',
+            `Bei dringenden Fragen erreichen Sie uns telefonisch unter ${site.phone}.`,
+            '',
+            'Freundliche Grüße',
+            'Ihr Team von Autopartner American Cars',
+            '',
+            '--',
+            'Autopartner GmbH · American Cars',
+            `${site.street} · ${site.city}`,
+            'Amtsgericht Hagen, HRB 2828',
+            'Geschäftsführer: Willi Lückel, Christoph Lückel',
+            '',
+            'Diese Nachricht wurde automatisch versendet. Sie erhalten sie, weil diese E-Mail-Adresse in unserem Anfrageformular angegeben wurde.',
+          ].join('\n'),
+        });
+      } catch (e) {
+        console.error('Bestätigung fehlgeschlagen', e instanceof Error ? e.message : 'unbekannt');
+      }
+    }
     return json(true);
   } catch (e) {
     console.error('Anfrage fehlgeschlagen', e instanceof Error ? e.message : 'unbekannt');
