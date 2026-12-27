@@ -16,6 +16,7 @@ import ScrollProgress from '@/components/ScrollProgress';
 import FormsInit from '@/components/FormsInit';
 import Consent from '@/components/Consent';
 import Reveal from '@/components/Reveal';
+import ScrollFx from '@/components/ScrollFx';
 import { ldJson } from '@/lib/safeJson';
 
 const live = process.env.NEXT_PUBLIC_LIVE === '1';
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollProgress />
         <Notice />
         <Reveal />
+        <ScrollFx />
         <Header />
         {children}
         <Footer />

@@ -281,3 +281,27 @@ button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,.f input:foc
 main:focus{outline:none}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .fhint{margin:0;font-size:13px;color:var(--mut)}
+/* ENTWURF Pepp (Gelb bleibt) */
+body::before{content:'';position:fixed;left:0;top:0;height:3px;width:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(var(--sp,0));z-index:200;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.h3-text .h3-tuev{animation:rise .7s .05s both cubic-bezier(.2,.7,.2,1)}
+.h3-text h1{animation:rise .9s .18s both cubic-bezier(.2,.7,.2,1);font-weight:900;letter-spacing:-.02em;line-height:1.04}
+@media (min-width:900px){.h3-text h1{font-size:clamp(56px,7.4vw,104px);max-width:1100px}}
+.h3-text p{animation:rise .9s .38s both cubic-bezier(.2,.7,.2,1)}
+.h3-text .acts{animation:rise .9s .55s both cubic-bezier(.2,.7,.2,1)}
+.h3-text h1 .mark{background:none;color:var(--yellow);position:relative}
+.h3-text h1 .mark::after{content:'';position:absolute;left:0;bottom:-.05em;height:.09em;width:100%;background:var(--red);transform-origin:0 50%;animation:sweep 1s .9s both cubic-bezier(.7,0,.2,1)}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-chip{animation:rise .8s .8s both}
+section.s-a,section.s-b{position:relative}
+section.s-b{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%);margin-top:-36px;padding-top:calc(var(--pad,80px) + 36px)}
+.hd{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.hd.hd-in{opacity:1;transform:none}
+.stock h2,h2{font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.car{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.car .pic img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.car:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--yellow),0 22px 50px rgba(246,197,0,.14)}
+.car:hover .pic img{transform:scale(1.06)}
+.pic{overflow:hidden}
+.grid>.carw:nth-child(3n+2){transition-delay:.08s}.grid>.carw:nth-child(3n){transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){body::before{display:none}.h3-text *{animation:none!important}.hd{opacity:1;transform:none}}
