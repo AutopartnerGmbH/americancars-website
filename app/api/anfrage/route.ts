@@ -49,7 +49,7 @@ export async function POST(req: Request) {
       if (k === '_honey' || k.startsWith('_')) continue;
       if (typeof v === 'string') {
         if (v.length > 3000) return json(false, 400, 'zulang');
-        if (v.trim()) rows.push([LABELS[k] ?? k.slice(0, 40), v.trim()]);
+        if (v.trim()) rows.push([LABELS[k] ?? k.slice(0, 40), k === 'Seite' ? v.trim().replace(/^https?:\/\/[^/]+/i, '') : v.trim()]);
       } else if (v.size > 0) {
         if (!OK_TYPES.includes(v.type) || attachments.length >= MAX_FILES) return json(false, 400, 'datei');
         total += v.size;

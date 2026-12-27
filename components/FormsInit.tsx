@@ -73,7 +73,7 @@ export default function FormsInit() {
 
       const title = f.querySelector('h3')?.textContent ?? 'Anfrage';
       data.append('_subject', `Website: ${title}`);
-      data.append('Seite', window.location.href);
+      data.append('Seite', window.location.pathname);
       if (btn) {
         btn.disabled = true;
         btn.dataset.t = btn.textContent ?? '';
