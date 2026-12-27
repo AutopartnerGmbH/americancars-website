@@ -305,3 +305,7 @@ section.s-b{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%);margin-top:-36px;p
 .pic{overflow:hidden}
 .grid>.carw:nth-child(3n+2){transition-delay:.08s}.grid>.carw:nth-child(3n){transition-delay:.16s}
 @media (prefers-reduced-motion:reduce){body::before{display:none}.h3-text *{animation:none!important}.hd{opacity:1;transform:none}}
+
+.form .ok{margin:14px 0 0;padding:12px 14px;font-weight:600;border-left:4px solid var(--yellow);background:rgba(246,197,0,.08)}
+.form .ok.good{border-color:#3BB26B;background:rgba(59,178,107,.1)}
+.form .ok.bad{border-color:var(--red-t);background:rgba(242,97,90,.1)}

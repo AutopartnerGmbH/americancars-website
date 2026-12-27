@@ -1,8 +1,8 @@
 'use client';
 import { useEffect } from 'react';
 
-// Anfragen gehen per E-Mail an info@autopartner-hagen.de (Dienst: FormSubmit).
-const ENDPOINT = 'https://formsubmit.co/ajax/info@autopartner-hagen.de';
+// Anfragen gehen an unseren eigenen Server (/api/anfrage), der sie per E-Mail an info@autopartner-hagen.de schickt.
+const ENDPOINT = '/api/anfrage';
 const FAIL = 'Das hat leider nicht geklappt. Bitte rufen Sie uns an: 02334 / 80814-0 oder schreiben Sie uns per WhatsApp.';
 const MAX_FILES = 6;
 const MAX_TOTAL = 4 * 1024 * 1024; // 4 MB gesamt (Limit des Mail-Dienstes beachten)
@@ -31,17 +31,20 @@ export default function FormsInit() {
       e.preventDefault();
       const ok = f.querySelector<HTMLElement>('.ok');
       const btn = f.querySelector<HTMLButtonElement>('button[type=submit]');
-      const show = (msg: string) => {
+      const show = (msg: string, good = false) => {
         if (ok) {
           ok.textContent = msg;
           ok.style.display = 'block';
+          ok.classList.toggle('good', good);
+          ok.classList.toggle('bad', !good);
+          ok.scrollIntoView({ block: 'center', behavior: 'smooth' });
         }
       };
       const data = new FormData(f);
       const thanks = 'Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Wir melden uns bei Ihnen.';
       // Spam-Schutz: Lockfeld ausgefüllt oder zu schnell abgeschickt -> nichts senden, ruhig "Danke" zeigen.
       if (String(data.get('_honey') ?? '') !== '' || Date.now() - T0 < MIN_MS) {
-        show(thanks);
+        show(thanks, true);
         return;
       }
       const name = String(data.get('name') ?? '').trim();
@@ -65,21 +68,27 @@ export default function FormsInit() {
 
       const title = f.querySelector('h3')?.textContent ?? 'Anfrage';
       data.append('_subject', `Website: ${title}`);
-      data.append('_template', 'table');
-      data.append('_captcha', 'false');
       data.append('Seite', window.location.href);
-      if (btn) btn.disabled = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.dataset.t = btn.textContent ?? '';
+        btn.textContent = 'Wird gesendet …';
+      }
+      show('Ihre Anfrage wird gesendet …', true);
       try {
         const r = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         const j = await r.json().catch(() => ({}));
-        if (r.ok && j.success !== 'false') {
-          show(thanks);
+        if (r.ok && j.ok) {
+          show(thanks, true);
           f.reset();
         } else show(FAIL);
       } catch {
         show(FAIL);
       } finally {
-        if (btn) btn.disabled = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = btn.dataset.t || btn.textContent;
+        }
       }
     };
     document.addEventListener('submit', handler);
