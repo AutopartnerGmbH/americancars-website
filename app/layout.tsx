@@ -17,6 +17,7 @@ import FormsInit from '@/components/FormsInit';
 import Consent from '@/components/Consent';
 import Reveal from '@/components/Reveal';
 import ScrollFx from '@/components/ScrollFx';
+import MetaEvents from '@/components/MetaEvents';
 import { ldJson } from '@/lib/safeJson';
 
 const live = process.env.NEXT_PUBLIC_LIVE === '1';
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Notice />
         <Reveal />
         <ScrollFx />
+        <MetaEvents />
         <Header />
         {children}
         <Footer />

@@ -10,6 +10,11 @@ const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/
 const MIN_MS = 3000; // Mindestzeit seit Seitenaufruf: Bots senden sofort
 const T0 = typeof performance !== 'undefined' ? Date.now() - performance.now() : Date.now();
 
+function metaTrack(ev: string, data?: Record<string, string>) {
+  const fb = (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq;
+  if (fb) fb('track', ev, data);
+}
+
 export default function FormsInit() {
   useEffect(() => {
     // Unsichtbares Lockfeld (Honeypot) in jedes Formular einsetzen; Menschen sehen und füllen es nie aus.
@@ -80,6 +85,7 @@ export default function FormsInit() {
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.ok) {
           show(thanks, true);
+          metaTrack('Lead');
           f.reset();
         } else show(FAIL);
       } catch {
