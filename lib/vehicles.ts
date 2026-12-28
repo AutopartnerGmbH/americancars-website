@@ -10,6 +10,7 @@ export type Vehicle = {
   price: string;
   vat?: 'ausweisbar' | 'differenz'; // Steuerart; solange nicht gesetzt, wird keine MwSt.-Angabe gezeigt
   image: string | null;
+  images?: string[]; // alle Fotos (mobile.de), das erste ist auch `image`
   alt: string;
   specs: [string, string][];
 };

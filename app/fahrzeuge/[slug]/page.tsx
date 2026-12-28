@@ -1,4 +1,4 @@
-import Photo from '@/components/Photo';
+import Gallery from '@/components/Gallery';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getVehicle, getVehicles, priceNum } from '@/lib/vehicles';
@@ -63,10 +63,7 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
       </div>
       <section className='veh'>
         <div className='wrap two'>
-          <div className='gal'>
-            {v.image ? <Photo src={v.image} alt={v.alt} /> : <span className='ph'></span>}
-            <span className='tag'>{v.tag}</span>
-          </div>
+          <Gallery images={v.images ?? (v.image ? [v.image] : [])} alt={v.alt} tag={v.tag} />
           <div className='info'>
             <h1>{v.name}</h1>
             <p className='sub'>{v.meta}</p>

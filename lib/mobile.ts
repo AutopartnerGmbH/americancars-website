@@ -79,7 +79,7 @@ function toVehicle(ad: Ad): Vehicle | null {
   if (typeof ad.seats === 'number') specs.push(['Sitzplätze', String(ad.seats)]);
   if (typeof ad.numberOfPreviousOwners === 'number') specs.push(['Vorbesitzer', String(ad.numberOfPreviousOwners)]);
 
-  const img = ad.images?.[0];
+  const imgs: string[] = (ad.images ?? []).map((x: Ad) => x.xxl ?? x.xl ?? x.l).filter(Boolean).slice(0, 40);
   return {
     slug: `${slugify(`${make} ${model}`)}-${id}`,
     brand: make,
@@ -89,7 +89,8 @@ function toVehicle(ad: Ad): Vehicle | null {
     meta,
     price,
     vat,
-    image: img?.xxl ?? img?.xl ?? img?.l ?? null,
+    image: imgs[0] ?? null,
+    images: imgs,
     alt: name,
     specs,
   };

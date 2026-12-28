@@ -315,3 +315,20 @@ section.s-b{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%);margin-top:-36px;p
 .form .ok{margin:14px 0 0;padding:12px 14px;font-weight:600;border-left:4px solid var(--yellow);background:rgba(246,197,0,.08)}
 .form .ok.good{border-color:#3BB26B;background:rgba(59,178,107,.1)}
 .form .ok.bad{border-color:var(--red-t);background:rgba(242,97,90,.1)}
+/* Fotogalerie Fahrzeugseite */
+.galmain{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.galmain:focus-visible,.thumbs button:focus-visible,.galnav:focus-visible,.lbclose:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+.galnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(21,22,24,.72);color:#fff;border:1px solid rgba(255,255,255,.55);font-size:26px;line-height:1;cursor:pointer;z-index:3}
+.galnav.prev{left:10px}.galnav.next{right:10px}
+.galnav:hover{border-color:var(--yellow);color:var(--yellow)}
+.galcount{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:3px 9px;z-index:3}
+.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 88px;aspect-ratio:4/3;padding:0;background:#222326;border:2px solid transparent;cursor:pointer;opacity:.7}
+.thumbs button.on{border-color:var(--yellow);opacity:1}
+.thumbs button:hover{opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.lightbox>img{max-width:94vw;max-height:88vh;object-fit:contain}
+.lbclose{position:absolute;top:12px;right:12px;width:48px;height:48px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);font-size:30px;line-height:1;cursor:pointer;z-index:4}
+.lightbox .galcount{bottom:16px;right:50%;transform:translateX(50%)}
+@media(max-width:640px){.thumbs button{flex-basis:72px}}
