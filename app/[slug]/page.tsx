@@ -5,6 +5,8 @@ import { getPage, pages } from '@/lib/pages';
 import JsonLd, { crumbs } from '@/components/JsonLd';
 import { BASE } from '@/lib/url';
 import { extras } from '@/lib/extras';
+import Car from '@/components/Car';
+import { getVehicles } from '@/lib/vehicles';
 
 export const dynamicParams = false;
 
@@ -27,11 +29,24 @@ export default async function SubPage({ params }: { params: Promise<{ slug: stri
   const p = hidden.includes(slug) ? undefined : getPage(slug);
   if (!p) notFound();
   const ex = extras[p.slug];
+  const fmt = p.date ? new Date(p.date).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+  const matching = p.veh ? (await getVehicles()).filter((v) => new RegExp(p.veh as string, 'i').test(v.name)).slice(0, 3) : [];
   return (
     <main id='top'>
       <JsonLd data={[
         crumbs([[p.title, `/${p.slug}`]]),
-        ...(notService.includes(p.slug) ? [] : [{
+        ...(p.date ? [{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: p.title,
+          description: p.desc,
+          datePublished: p.date,
+          dateModified: p.date,
+          mainEntityOfPage: `${BASE}/${p.slug}`,
+          author: { '@id': `${BASE}/#autohaus` },
+          publisher: { '@id': `${BASE}/#autohaus` },
+        }] : []),
+        ...(notService.includes(p.slug) || p.date ? [] : [{
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: p.title,
@@ -52,8 +67,10 @@ export default async function SubPage({ params }: { params: Promise<{ slug: stri
             {/TÜV NORD/.test(p.eyebrow) ? <TuevBadge /> : <span className='eyebrow'>{p.eyebrow}</span>}
             <h1>{p.title}</h1>
             <p className='lead'>{p.lead}</p>
+            {p.date && <p className='byline'>Von Autopartner GmbH, Kfz-Meisterbetrieb in Hagen · <time dateTime={p.date}>{fmt}</time></p>}
           </aside>
           <article>
+            {p.answer && <div className='answer'><b>Kurz gesagt</b><p>{p.answer}</p></div>}
             {p.blocks.map((b, i) => (
               <div key={i}>
                 {b.h && <h3>{b.h}</h3>}
@@ -83,6 +100,18 @@ export default async function SubPage({ params }: { params: Promise<{ slug: stri
                     <p>{a}</p>
                   </details>
                 ))}
+              </div>
+            )}
+            {matching.length > 0 && (
+              <div>
+                <h3>Passende Fahrzeuge aus unserem Bestand</h3>
+                <div className='grid relgrid'>{matching.map((v) => <Car key={v.slug} v={v} />)}</div>
+              </div>
+            )}
+            {p.more && (
+              <div>
+                <h3>Weiterlesen</h3>
+                <p>{p.more.map(([l, h]) => <span key={h} style={{ display: 'block', margin: '10px 0' }}><a className='link' href={h}>{l}</a></span>)}</p>
               </div>
             )}
             {p.cta && <p className='cta2'><a className='b1' href={p.cta[1]}>{p.cta[0]}</a></p>}

@@ -332,3 +332,10 @@ section.s-b{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%);margin-top:-36px;p
 .lbclose{position:absolute;top:12px;right:12px;width:48px;height:48px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);font-size:30px;line-height:1;cursor:pointer;z-index:4}
 .lightbox .galcount{bottom:16px;right:50%;transform:translateX(50%)}
 @media(max-width:640px){.thumbs button{flex-basis:72px}}
+
+.byline{margin:14px 0 0;font-size:13px;color:var(--mut)}
+.post .answer{margin:0 0 40px;padding:20px 24px;border:2px solid var(--yellow);background:var(--soft)}
+.post .answer b{display:block;margin-bottom:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
+.post .answer p{margin:0;font-weight:600}
+.relgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+@media (max-width:900px){.relgrid{grid-template-columns:1fr}}

@@ -35,7 +35,6 @@ const nextConfig = {
     return [
       { source: '/fahrzeugangebote', destination: '/fahrzeuge', permanent: true },
       { source: '/fahrzeugueberblick', destination: '/fahrzeuge', permanent: true },
-      { source: '/Blog', destination: '/blog', permanent: true },
     ];
   },
 };

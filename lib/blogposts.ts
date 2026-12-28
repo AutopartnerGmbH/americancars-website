@@ -5,6 +5,26 @@ const cta: [string, string] = ['Beratung anfragen', '/kontakt'];
 
 export const blogPages: Page[] = [
   {
+    slug: 'dodge-ram-1500-kaufen',
+    title: 'Dodge RAM 1500 kaufen: Kosten, Zulassung, Unterhalt',
+    eyebrow: 'Ratgeber',
+    date: '2026-12-28',
+    answer: 'Einen Dodge RAM 1500 können Sie als Fahrzeug aus dem Bestand oder als Import kaufen. Bestandsfahrzeuge sind bereits verzollt, umgerüstet und vom TÜV abgenommen, ein Import dauert dagegen insgesamt mindestens drei Monate. Steuer, Versicherung und Verbrauch hängen vom Motor und vom Fahrzeug ab. Prüfen Sie sie deshalb vor dem Kauf im Einzelfall.',
+    lead: 'Was Sie vor dem Kauf eines RAM 1500 zu Beschaffung, Zulassung, Unterhalt und Werkstatt wissen sollten.',
+    desc: 'Dodge RAM 1500 kaufen: Bestand oder Import, TÜV-Abnahme und Zulassung, laufende Kosten und Werkstatt. Ratgeber von Autopartner GmbH American Cars in Hagen.',
+    veh: '\\bram\\b',
+    cta: ['RAM anfragen', '/kontakt'],
+    more: [['Lohnt sich ein US-Import?', '/lohnt-sich-us-import'], ['TÜV und Homologation', '/tuev-und-homologation'], ['Checkliste: Besichtigung und Probefahrt', '/checkliste-besichtigung-probefahrt']],
+    blocks: [
+      { h: '1. Bestand oder Import?', p: ['Aus unserem Bestand können Sie einen RAM schnell übernehmen: Diese Fahrzeuge sind bereits verzollt, umgerüstet und vom TÜV abgenommen. Beim Import rechnen Sie insgesamt mit mindestens drei Monaten. Die Überfahrt dauert in der Regel sechs bis acht Wochen, Umrüstung und Abnahme etwa fünf bis sieben Tage.', 'Ob der Import günstiger ist, lässt sich nicht pauschal sagen. Das hängt vom Fahrzeug und vom Aufwand für Umrüstung und Abnahme ab.'], links: [['Lohnt sich ein US-Import?', '/lohnt-sich-us-import'], ['Direkt vom Schiff kaufen', '/direkt-vom-schiff-kaufen']] },
+      { h: '2. Zulassung und TÜV', p: ['Ein importierter RAM braucht eine TÜV-Vollabnahme nach § 21 StVZO, bevor er in Deutschland zugelassen werden kann. Dazu gehören die Umrüstung der lichttechnischen Einrichtung und die Abgasuntersuchung. Für die deutschen Fahrzeugpapiere brauchen Sie außerdem die Zollunbedenklichkeitsbescheinigung und die Rechnung oder den Kaufvertrag. Wir sind Prüfstützpunkt des TÜV NORD und begleiten diesen Weg in Hagen.'], links: [['TÜV und Homologation', '/tuev-und-homologation'], ['Zoll und Einfuhrumsatzsteuer', '/zoll-und-einfuhrumsatzsteuer-us-import']] },
+      { h: '3. Laufende Kosten', p: ['Kfz-Steuer und Versicherung hängen unter anderem von Hubraum, Emissionswerten und Typklasse ab. Der Verbrauch hängt von Motor, Fahrprofil und Fahrstil ab. Holen Sie sich vor dem Kauf ein Versicherungsangebot für genau dieses Fahrzeug und planen Sie den Verbrauch realistisch ein. Konkrete Beträge nennen wir hier bewusst nicht, weil sie sich von Fahrzeug zu Fahrzeug unterscheiden.'] },
+      { h: '4. Werkstatt und Wartung', p: ['Amerikanische Motoren gelten als robust, wenn Service- und Ölwechselintervalle eingehalten werden. Ein typischer Fall beim 5,7-Liter-Hemi ist eine undichte Krümmerdichtung, erkennbar an einem Geräusch beim Kaltstart. Wartung, Diagnose und Reparatur für RAM-Modelle gehören in unserer Meisterwerkstatt in Hagen zum Alltag.'], links: [['Dodge RAM 5.7 Hemi: Krümmerdichtung', '/dodge-ram-5-7-hemi'], ['Ersatzteile für US-Fahrzeuge', '/ersatzteile-fuer-us-fahrzeuge-finden']] },
+      { h: '5. Größe, Anhänger und Winter', p: ['Ein RAM ist deutlich länger und breiter als ein typischer Kombi. Messen Sie Ihren Stellplatz vorher. Die Anhängelast richtet sich nach den in den deutschen Fahrzeugpapieren eingetragenen Werten. Für den Winter brauchen Sie Reifen mit dem Alpine-Symbol, reine M+S-Reifen genügen nicht mehr. Bei Rädern mit Sensoren müssen passende Sensoren verbaut und gegebenenfalls angelernt werden.'], links: [['Winterreifen für Pickup und SUV', '/winterreifen-pickup-suv']] },
+      { h: '6. Beim Kauf prüfen', ul: ['Fahrgestellnummer (VIN) lesen und mit den Papieren abgleichen', 'Carfax-Bericht und Title-Art klären', 'Besichtigung und Probefahrt mit Checkliste', 'Zustand, Wartungsnachweise und Bereifung ansehen'], links: [['VIN erklärt', '/fahrgestellnummer-vin-erklaert'], ['US-Title erklärt', '/title-arten-usa-erklaert'], ['Checkliste Probefahrt', '/checkliste-besichtigung-probefahrt']], box: 'Stand: 28.12.2026. Die Angaben sind allgemeine Hinweise und ersetzen keine Prüfung des Einzelfalls. Sprechen Sie uns vor dem Kauf an.' },
+    ],
+  },
+  {
     slug: 'us-fahrzeug-alltag',
     title: 'US-Auto im Alltag: Sieben Annahmen auf dem Prüfstand',
     eyebrow: 'Ratgeber',
@@ -167,6 +187,12 @@ export const blogPages: Page[] = [
 ];
 
 export const blogExtras: Record<string, Extra> = {
+  'dodge-ram-1500-kaufen': { faq: [
+    ['Wie lange dauert es, bis ich einen RAM 1500 fahren kann?', 'Fahrzeuge aus unserem Bestand sind bereits verzollt, umgerüstet und abgenommen und lassen sich schnell übernehmen. Bei einem Import rechnen Sie insgesamt mit mindestens drei Monaten.'],
+    ['Braucht ein importierter RAM eine TÜV-Abnahme?', 'Ja. Für US-Importfahrzeuge ist eine TÜV-Vollabnahme nach § 21 StVZO nötig. Wir sind Prüfstützpunkt des TÜV NORD.'],
+    ['Wie hoch sind Steuer und Versicherung beim RAM 1500?', 'Das hängt unter anderem von Hubraum, Emissionswerten und Typklasse des jeweiligen Fahrzeugs ab. Holen Sie vor dem Kauf ein Angebot für genau dieses Fahrzeug ein.'],
+    ['Kann ich einen RAM bei Ihnen warten und reparieren lassen?', 'Ja. Wartung, Diagnose, Reparatur und Teilebeschaffung für RAM-Modelle gehören in unserer Meisterwerkstatt in Hagen-Hohenlimburg zum Alltag.'],
+  ] },
   'lohnt-sich-us-import': { faq: [
     ['Ist ein Import immer günstiger?', 'Nicht pauschal. Das hängt vom Fahrzeug, vom Modell und vom Aufwand für Umrüstung und Abnahme ab. Wir beraten Sie dazu gern im Einzelfall.'],
     ['Wie lange dauert ein Import?', 'Rechnen Sie insgesamt mit mindestens drei Monaten. Die Überfahrt dauert in der Regel 6 bis 8 Wochen, Umrüstung und Abnahme etwa 5 bis 7 Tage.'],
