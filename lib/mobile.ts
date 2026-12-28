@@ -115,3 +115,21 @@ export async function fetchMobile(): Promise<Vehicle[]> {
     .map(toVehicle)
     .filter((v): v is Vehicle => !!v && !seen.has(v.slug) && !!seen.add(v.slug));
 }
+
+// Die Suchliste enthält nur das erste Foto. Alle weiteren Fotos kommen aus der Einzelabfrage des Inserats.
+export async function fetchMobileImages(slug: string): Promise<string[]> {
+  const id = slug.match(/-(\d+)$/)?.[1];
+  if (!id) return [];
+  try {
+    const auth = 'Basic ' + Buffer.from(`${process.env.MOBILE_USER}:${process.env.MOBILE_PASS}`).toString('base64');
+    const r = await fetch(`https://services.mobile.de/search-api/ad/${id}`, {
+      headers: { Authorization: auth, Accept: 'application/vnd.de.mobile.api+json' },
+      next: { revalidate: 900 },
+    });
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j.images ?? []).map((x: Ad) => x.xxl ?? x.xl ?? x.l).filter(Boolean).slice(0, 40);
+  } catch {
+    return [];
+  }
+}

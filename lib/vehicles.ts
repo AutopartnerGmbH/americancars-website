@@ -1,4 +1,4 @@
-import { fetchMobile } from '@/lib/mobile';
+import { fetchMobile, fetchMobileImages } from '@/lib/mobile';
 
 export type Vehicle = {
   slug: string;
@@ -97,7 +97,14 @@ export async function getVehicles(): Promise<Vehicle[]> {
   return sampleVehicles;
 }
 
-export const getVehicle = async (slug: string) => (await getVehicles()).find((v) => v.slug === slug);
+export const getVehicle = async (slug: string) => {
+  const v = (await getVehicles()).find((x) => x.slug === slug);
+  if (v && process.env.MOBILE_USER && process.env.MOBILE_PASS) {
+    const imgs = await fetchMobileImages(slug);
+    if (imgs.length > 1) return { ...v, image: imgs[0], images: imgs };
+  }
+  return v;
+};
 
 export const priceNum = (v: Vehicle): number | null => {
   const n = parseInt(v.price.replace(/\D/g, ''), 10);
