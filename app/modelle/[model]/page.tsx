@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Car from '@/components/Car';
 import { getModel, models } from '@/lib/models';
-import { vehicles } from '@/lib/vehicles';
+import { getVehicles } from '@/lib/vehicles';
 import JsonLd, { crumbs } from '@/components/JsonLd';
 
-export const dynamicParams = false;
+export const revalidate = 900;
 export const generateStaticParams = () => models.map((m) => ({ model: m.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ model: string }> }): Promise<Metadata> {
@@ -18,7 +18,7 @@ export default async function ModelPage({ params }: { params: Promise<{ model: s
   const { model } = await params;
   const m = getModel(model);
   if (!m) notFound();
-  const list = vehicles.filter((v) => m.match.test(v.name));
+  const list = (await getVehicles()).filter((v) => m.match.test(v.name));
   return (
     <main id='top'>
       <JsonLd data={crumbs([['Fahrzeuge', '/fahrzeuge'], [m.name, `/modelle/${m.slug}`]])} />

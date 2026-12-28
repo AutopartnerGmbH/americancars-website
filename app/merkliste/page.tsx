@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import MerklisteView from '@/components/MerklisteView';
-import { vehicles } from '@/lib/vehicles';
+import { getVehicles } from '@/lib/vehicles';
 
 export const metadata: Metadata = { title: 'Merkliste und Fahrzeugvergleich', robots: { index: false, follow: true } };
 
-export default function Merkliste() {
-  const all = vehicles.map(({ slug, name, meta, price, tag, image, alt, specs }) => ({ slug, name, meta, price, tag, image, alt, specs }));
+export const revalidate = 900;
+
+export default async function Merkliste() {
+  const all = (await getVehicles()).map(({ slug, name, meta, price, tag, image, alt, specs }) => ({ slug, name, meta, price, tag, image, alt, specs }));
   return (
     <main id='top'>
       <section className='stock s-a' style={{ paddingTop: 72 }}>

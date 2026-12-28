@@ -1,3 +1,5 @@
+import { fetchMobile } from '@/lib/mobile';
+
 export type Vehicle = {
   slug: string;
   brand: string;
@@ -12,8 +14,8 @@ export type Vehicle = {
   specs: [string, string][];
 };
 
-// Beispieldaten. Später kommen diese automatisch von mobile.de.
-export const vehicles: Vehicle[] = [
+// Beispieldaten. Werden nur gezeigt, solange keine mobile.de-Zugangsdaten hinterlegt sind.
+export const sampleVehicles: Vehicle[] = [
   {
     slug: 'ram-1500',
     brand: 'Dodge',
@@ -88,7 +90,13 @@ export const vehicles: Vehicle[] = [
   },
 ];
 
-export const getVehicle = (slug: string) => vehicles.find((v) => v.slug === slug);
+// Bestand: live von mobile.de, sobald MOBILE_USER und MOBILE_PASS gesetzt sind, sonst Beispieldaten.
+export async function getVehicles(): Promise<Vehicle[]> {
+  if (process.env.MOBILE_USER && process.env.MOBILE_PASS) return fetchMobile();
+  return sampleVehicles;
+}
+
+export const getVehicle = async (slug: string) => (await getVehicles()).find((v) => v.slug === slug);
 
 export const priceNum = (v: Vehicle): number | null => {
   const n = parseInt(v.price.replace(/\D/g, ''), 10);

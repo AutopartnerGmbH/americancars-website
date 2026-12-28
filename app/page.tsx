@@ -5,15 +5,16 @@ import Reviews, { RatingChip } from '@/components/Reviews';
 import Marquee from '@/components/Marquee';
 import Faq from '@/components/Faq';
 import Car from '@/components/Car';
-import { vehicles } from '@/lib/vehicles';
+import { getVehicles } from '@/lib/vehicles';
 import { models } from '@/lib/models';
 import { activeCategories } from '@/lib/categories';
 import { site } from '@/lib/site';
 
 export const revalidate = 3600;
 
-export default function Home() {
-  const cats = activeCategories();
+export default async function Home() {
+  const vehicles = await getVehicles();
+  const cats = activeCategories(vehicles);
   const popular = models
     .map((m) => ({ m, n: vehicles.filter((v) => m.match.test(v.name)).length }))
     .filter((x) => x.n > 0)

@@ -1,7 +1,7 @@
 import Photo from '@/components/Photo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getVehicle, vehicles, priceNum } from '@/lib/vehicles';
+import { getVehicle, getVehicles, priceNum } from '@/lib/vehicles';
 import Finanzierung from '@/components/Finanzierung';
 import FavButton from '@/components/Fav';
 import { site } from '@/lib/site';
@@ -10,13 +10,15 @@ import { BASE } from '@/lib/url';
 import JsonLd, { crumbs } from '@/components/JsonLd';
 import Car from '@/components/Car';
 
-export function generateStaticParams() {
-  return vehicles.map((v) => ({ slug: v.slug }));
+export const revalidate = 900;
+
+export async function generateStaticParams() {
+  return (await getVehicles()).map((v) => ({ slug: v.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const v = getVehicle(slug);
+  const v = await getVehicle(slug);
   if (!v) return {};
   return {
     title: { absolute: `${v.name} kaufen in Hagen | American Cars` },
@@ -26,8 +28,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Fahrzeug({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const v = getVehicle(slug);
+  const v = await getVehicle(slug);
   if (!v) notFound();
+  const vehicles = await getVehicles();
   const pn = priceNum(v);
   const ld = {
     '@context': 'https://schema.org',

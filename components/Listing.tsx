@@ -2,10 +2,11 @@ import Car from '@/components/Car';
 import JsonLd, { crumbs } from '@/components/JsonLd';
 import { listingText, listingLinks } from '@/lib/listingtext';
 import { activeCategories, brandsInStock } from '@/lib/categories';
-import { vehicles, type Vehicle } from '@/lib/vehicles';
+import { getVehicles, type Vehicle } from '@/lib/vehicles';
 
-export default function Listing({ title, intro, list, current }: { title: string; intro: string; list: Vehicle[]; current: string }) {
-  const cats = activeCategories();
+export default async function Listing({ title, intro, list, current }: { title: string; intro: string; list: Vehicle[]; current: string }) {
+  const vehicles = await getVehicles();
+  const cats = activeCategories(vehicles);
   const chip = (href: string, label: string, key: string) => (
     <a key={key} className={current === key ? 'on' : ''} href={href}>{label}</a>
   );
@@ -26,7 +27,7 @@ export default function Listing({ title, intro, list, current }: { title: string
           <div className='filters' style={{ marginBottom: 48 }}>
             {chip('/fahrzeuge', `Alle (${vehicles.length})`, 'alle')}
             {cats.map((c) => chip(`/fahrzeuge/kategorie/${c.key}`, `${c.label} (${c.count})`, c.key))}
-            {brandsInStock().map((b) => chip(`/fahrzeuge/marke/${b.toLowerCase()}`, b, b.toLowerCase()))}
+            {brandsInStock(vehicles).map((b) => chip(`/fahrzeuge/marke/${b.toLowerCase()}`, b, b.toLowerCase()))}
           </div>
           <div className='grid'>{list.map((v) => <Car key={v.slug} v={v} />)}</div>
           {body.length > 0 && (
