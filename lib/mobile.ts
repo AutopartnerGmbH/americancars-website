@@ -49,7 +49,7 @@ function toVehicle(ad: Ad): Vehicle | null {
   const id = String(ad.mobileAdId ?? '');
   if (!id || !ad.make) return null;
   const make = titleCase(String(ad.make));
-  const model = String(ad.model ?? '').trim();
+  const model = /^andere$/i.test(String(ad.model ?? '').trim()) ? '' : String(ad.model ?? '').trim(); // „ANDERE“ = kein Modell hinterlegt
   const desc = ent(String(ad.modelDescription ?? '').trim());
   const rest = desc && model && desc.toLowerCase().startsWith(model.toLowerCase()) ? desc : [model, desc].filter(Boolean).join(' ');
   const name = `${make} ${rest}`.replace(/\s+/g, ' ').trim();
