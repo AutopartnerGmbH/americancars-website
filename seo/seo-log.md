@@ -1,0 +1,40 @@
+# SEO-Protokoll americancars.de
+
+Format: Datum | URL | Änderung | Grund
+
+## Ausgangswerte (SISTRIX, 28.12.2026, aus der SEO-Analyse vom 30.12.2026)
+- Sichtbarkeitsindex 0,0314 (29.12.: 0,0367; 14.12.: 0,0611; 05.10.: 0,0292)
+- 586 Keywords, davon 457 in den Top 10
+- ca. 1.400 geschätzte organische Klicks pro Monat
+- 456 Nennungen in KI-Antworten (448 in Google AI Overviews)
+- Search Console / Analytics: noch keine Exporte vorhanden (angefordert)
+
+## Bisherige Änderungen (vor Schritt 0)
+- 2026-12-28 | alle Fahrzeugseiten | Fotogalerie mit allen mobile.de-Fotos (Einzelabfrage je Inserat) | Nur das erste Foto wurde angezeigt
+- 2026-12-28 | /blog | Umleitung /Blog -> /blog entfernt | verursachte Endlosschleife (Next.js unterscheidet nicht zwischen Groß- und Kleinschreibung)
+- 2026-12-28 | 8 Ratgeber (dodge-ram-1500-kaufen, us-auto-kaufen-nrw, ford-mustang-import-oder-haendlerkauf, chrysler-pacifica-alltag-wartung, tuev-zulassung-us-import-hagen, pickups-anhaengelast-eintragung-winter, us-fahrzeug-finanzieren-leasen, wartung-us-fahrzeug-inspektion) | neu, mit Kurzantwort, Autor/Datum, FAQ, Article- und FAQ-Schema | Ratgeber-Ausbau
+- 2026-12-30 | / | Canonical von /index auf / | falsches Canonical laut SEO-Analyse
+- 2026-12-30 | /index | 308 auf / | Doppelte Startseite
+- 2026-12-30 | /ford-bronco | 308 auf /fahrzeuge/marke/ford (vorläufig) | 404 mit Rankings; Ziel später /modelle/ford-bronco
+- 2026-12-30 | /blog-einzelseiten-layout/chrysler-pacifica | 308 auf /modelle/chrysler-pacifica | 404 mit Rankings
+- 2026-12-30 | Fahrzeug- und Modellseiten | Ratgeber-Links; "Ähnliche Fahrzeuge" nur gleiche Marke oder Fahrzeugart; Alt-Texte Vorschaubilder | interne Verlinkung, Zuordnung
+
+## Schritt 0 (2026-12-30)
+Inventar: seo/seo-inventar.csv (106 URLs aus der Live-Sitemap; 84 Seiten lokal geprüft, 22 Fahrzeugseiten aus der Live-Fahrzeugliste).
+
+Befunde:
+- 41 von 106 Titeln länger als 60 Zeichen, davon alle 22 Fahrzeugtitel (76 bis 90 Zeichen)
+- 1 doppelter Fahrzeugtitel (zwei schwarze RAM 1500 Sport)
+- keine doppelten Canonicals bei den lokal geprüften Seiten; alle haben genau eine H1
+- 5 Meta-Beschreibungen länger als 160 Zeichen
+- Hinweis: Die Wortzahlen im Inventar enthalten Kopf- und Fußbereich, die Analyse zählt anders (40 von 72 Seiten unter 300 Wörtern)
+- Kategorie-/Markenseiten limousine, cobra, mercedes-benz gibt es nur live (lokal Musterdaten)
+
+## Offene Fragen / vom Betreiber anzufordern
+- Search Console: Export "Leistung" (16 Monate, Seiten und Suchanfragen) und "Seiten" (404-Liste)
+- Zugriff auf Analytics
+- auto.americancars.de: Ziel des Strato-Eintrags (CNAME "auto") und Entscheidung zur Weiterleitung
+- Neuwagen-Angaben Verbrauch/CO2: rechtliche Klärung (Anwalt/IHK)
+- Carfax: Gilt der kostenlose Bericht nur für eigene Fahrzeuge?
+- Ratgeber: Namentlicher Autor (z. B. Kfz-Meister) freigegeben?
+- /Blog (großes B): nur per Proxy/Middleware lösbar, geringe Priorität
