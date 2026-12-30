@@ -70,7 +70,7 @@ export default function Gallery({ images, alt, tag }: { images: string[]; alt: s
         <div className='thumbs'>
           {images.map((src, k) => (
             <button type='button' key={src} className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={`Foto ${k + 1} anzeigen`} aria-current={k === i}>
-              <img src={size(src, 240)} alt='' loading='lazy' />
+              <img src={size(src, 240)} alt={`${alt}, Vorschau ${k + 1}`} loading='lazy' />
             </button>
           ))}
         </div>

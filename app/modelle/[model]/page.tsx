@@ -4,6 +4,7 @@ import Car from '@/components/Car';
 import { getModel, models } from '@/lib/models';
 import { getVehicles } from '@/lib/vehicles';
 import JsonLd, { crumbs } from '@/components/JsonLd';
+import { guidesFor } from '@/lib/ratgeber';
 
 export const revalidate = 900;
 export const generateStaticParams = () => models.map((m) => ({ model: m.slug }));
@@ -47,6 +48,8 @@ export default async function ModelPage({ params }: { params: Promise<{ model: s
               <details key={q} className='pfaq'><summary>{q}</summary><p>{a}</p></details>
             ))}
             <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: m.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }} />
+            <h3>Ratgeber</h3>
+            <p>{guidesFor(m.name).map(([l, h]) => <span key={h} style={{ display: 'block', margin: '10px 0' }}><a className='link' href={h}>{l}</a></span>)}</p>
             <p className='cta2'><a className='b1' href='/kontakt'>Anfrage senden</a></p>
           </article>
         </div>

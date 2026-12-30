@@ -9,6 +9,7 @@ import { site } from '@/lib/site';
 import { BASE } from '@/lib/url';
 import JsonLd, { crumbs } from '@/components/JsonLd';
 import Car from '@/components/Car';
+import { guidesFor } from '@/lib/ratgeber';
 
 export const revalidate = 900;
 
@@ -52,7 +53,9 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
         }
       : {}),
   };
-  const similar = vehicles.filter((x) => x.slug !== v.slug).slice(0, 3);
+  const others = vehicles.filter((x) => x.slug !== v.slug);
+  const similar = [...others.filter((x) => x.category === v.category || x.brand === v.brand)].slice(0, 3);
+  const guides = guidesFor(v.name, v.category);
   const specs: [string, string][] = [...v.specs, ['Carfax', 'Bericht auf Anfrage']];
 
   return (
@@ -119,14 +122,24 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
           <div className='wrap'><Finanzierung price={pn} /></div>
         </section>
       )}
-      <section className='stock s-a'>
-        <div className='wrap'>
-          <div className='head'><h2>Ähnliche Fahrzeuge</h2></div>
-          <div className='grid'>
-            {similar.map((x) => (<Car key={x.slug} v={x} />))}
+      {guides.length > 0 && (
+        <section className='s-b'>
+          <div className='wrap'>
+            <div className='head'><h2>Ratgeber zu diesem Fahrzeug</h2></div>
+            <p>{guides.map(([l, h]) => <span key={h} style={{ display: 'block', margin: '10px 0' }}><a className='link' href={h}>{l}</a></span>)}</p>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+      {similar.length > 0 && (
+        <section className='stock s-a'>
+          <div className='wrap'>
+            <div className='head'><h2>Ähnliche Fahrzeuge</h2></div>
+            <div className='grid'>
+              {similar.map((x) => (<Car key={x.slug} v={x} />))}
+            </div>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

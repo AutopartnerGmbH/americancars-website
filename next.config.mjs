@@ -35,6 +35,9 @@ const nextConfig = {
     return [
       { source: '/fahrzeugangebote', destination: '/fahrzeuge', permanent: true },
       { source: '/fahrzeugueberblick', destination: '/fahrzeuge', permanent: true },
+      { source: '/index', destination: '/', permanent: true },
+      { source: '/ford-bronco', destination: '/fahrzeuge/marke/ford', permanent: true },
+      { source: '/blog-einzelseiten-layout/chrysler-pacifica', destination: '/modelle/chrysler-pacifica', permanent: true },
     ];
   },
 };

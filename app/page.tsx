@@ -10,6 +10,7 @@ import { models } from '@/lib/models';
 import { activeCategories } from '@/lib/categories';
 import { site } from '@/lib/site';
 
+export const metadata = { alternates: { canonical: '/' } };
 export const revalidate = 3600;
 
 export default async function Home() {
