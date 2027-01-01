@@ -83,3 +83,9 @@ Befunde:
 - Woche 2 (11.01.2027): fahrgestellnummer-vin-erklaert, checkliste-besichtigung-probefahrt – Kurzantwort + Datum.
 - Kurzantworten nur aus vorhandenem Artikeltext abgeleitet, keine neuen Fakten.
 - Noch offen (mit amtlicher Quelle + Freigabe): winterreifen-pickup-suv, title-arten-usa-erklaert, direkt-vom-schiff-kaufen, hu-au-us-fahrzeuge, umbauten-eintragung-felgen-hoeherlegung.
+
+## 01.01.2027 – Geplante Ratgeber Woche 3–5 (automatisch)
+- W3 (18.01.): hu-au-us-fahrzeuge (Kurzantwort, HU-Intervall korrigiert: erste HU nach 36 Monaten, danach 24; Quelle Anlage VIII StVZO/ADAC; FAQ angepasst), winterreifen-pickup-suv (Kurzantwort ohne Bußgeld; Quelle § 2 Abs. 3a StVO, ADAC).
+- W4 (25.01.): title-arten-usa-erklaert (Kurzantwort ohne Salvage-Satz), direkt-vom-schiff-kaufen (Kurzantwort ohne Zeitangaben).
+- W5 (01.02.): umbauten-eintragung-felgen-hoeherlegung (Kurzantwort nur aus Artikeltext; vom Inhaber noch nicht einzeln bestätigt).
+- Mechanismus erweitert: scheduled.ts kann jetzt auch blocks und FAQ ersetzen (applyScheduledFaq).

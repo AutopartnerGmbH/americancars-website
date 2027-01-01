@@ -5,6 +5,7 @@ import { getPage, pages } from '@/lib/pages';
 import JsonLd, { crumbs } from '@/components/JsonLd';
 import { BASE } from '@/lib/url';
 import { extras } from '@/lib/extras';
+import { applyScheduledFaq } from '@/lib/scheduled';
 import Car from '@/components/Car';
 import { getVehicles } from '@/lib/vehicles';
 
@@ -31,7 +32,8 @@ export default async function SubPage({ params }: { params: Promise<{ slug: stri
   const { slug } = await params;
   const p = hidden.includes(slug) ? undefined : getPage(slug);
   if (!p) notFound();
-  const ex = extras[p.slug];
+  const ex0 = extras[p.slug];
+  const ex = ex0 ? { ...ex0, faq: applyScheduledFaq(p.slug, ex0.faq) } : ex0;
   const fmt = p.date ? new Date(p.date).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
   const matching = p.veh ? (await getVehicles()).filter((v) => new RegExp(p.veh as string, 'i').test(v.name)).slice(0, 3) : [];
   return (
