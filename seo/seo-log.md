@@ -72,3 +72,7 @@ Befunde:
 
 ## 01.01.2027 – Ratgeber Zoll überarbeitet (Inhalt 1 von 2 diese Woche)
 - /zoll-und-einfuhrumsatzsteuer-us-import: Quelle zoll.de (Beispiele Einfuhrabgabensätze: Pkw 10 % Zoll, 19 % EUSt) verlinkt; Hinweis auf zusätzliche Zölle für bestimmte US-Waren (Quelle zoll.de), ohne Aussage zum konkreten Fahrzeug; neue FAQ „Wie hoch sind Zoll und Einfuhrumsatzsteuer?". Freigabe Betreiber 01.01.2027.
+
+## 01.01.2027 – Ratgeber Ersatzteile (Inhalt 2 von 2 diese Woche) + Korrektur Silverado
+- /ersatzteile-fuer-us-fahrzeuge-finden: Kurzantwort, Datum 01.01.2027 (Artikel-Schema), Lieferzeit-Abschnitt, FAQ angepasst und um zwei Fragen erweitert. Lagerbestand laut Inhaber: Pacifica und RAM vieles auf Lager, Silverado nicht (Teile beschaffbar). 5–7 Werktage nur als „in der Regel" (Aussage des Inhabers zum Pacifica).
+- Modellseite Silverado korrigiert: kein Lagerbestand, Teile beschaffbar; 5–7-Werktage-Angabe entfernt (war falsch übernommen).

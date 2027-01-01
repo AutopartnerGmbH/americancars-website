@@ -268,6 +268,8 @@ export const blogPages: Page[] = [
     slug: 'ersatzteile-fuer-us-fahrzeuge-finden',
     title: 'Ersatzteile für US-Fahrzeuge: So kommen Sie schnell zum passenden Teil',
     metaTitle: "Ersatzteile für US-Fahrzeuge schnell finden",
+    date: '2027-01-01',
+    answer: 'Für den Chrysler Pacifica und den Dodge RAM haben wir vieles auf Lager. Was fehlt, beschaffen wir in der Regel in 5 bis 7 Werktagen. Für die Teilesuche brauchen wir Modell, Baujahr, Fahrgestellnummer sowie Motor und Ausstattung.',
     more: [["Werkstatt & Service", "/werkstatt-service"], ["Wartung beim US-Fahrzeug: Inspektion, Diagnose und Warnsignale", "/wartung-us-fahrzeug-inspektion"], ["Ersatzteile und Zubehör für US-Fahrzeuge", "/ersatzteile-zubehoer-us"]],
     eyebrow: 'Ratgeber',
     lead: 'Bei amerikanischen Fahrzeugen entscheiden oft Details wie Motor, Baujahr und Ausstattung darüber, welches Teil passt. Mit den richtigen Angaben spart man sich Fehlbestellungen.',
@@ -276,7 +278,7 @@ export const blogPages: Page[] = [
     blocks: [
       { h: 'Diese Angaben helfen bei der Teilesuche', ul: ['Marke, Modell und Baujahr', 'Fahrgestellnummer (VIN)', 'Motor und Getriebe', 'Ausstattungsvariante, zum Beispiel 2WD oder 4WD', 'Wenn vorhanden: die Teilenummer des alten Teils'] },
       { h: 'Original- oder Nachrüstteil?', p: ['Originalteile entsprechen dem Hersteller-Standard und sind oft die sichere Wahl. Nachrüstteile sind häufig günstiger, ihre Qualität kann aber stark schwanken. Wir beraten Sie, welche Variante für Ihr Fahrzeug und Ihren Einsatz sinnvoll ist.'] },
-      { h: 'Wie lange die Lieferung dauert', p: ['Das hängt vom jeweiligen Teil ab. Gängige Teile sind schneller verfügbar als seltene. Schicken Sie uns Ihre Angaben, dann nennen wir Ihnen eine Einschätzung.'] },
+      { h: 'Wie lange die Lieferung dauert', p: ['Für den Chrysler Pacifica und den Dodge RAM haben wir vieles auf Lager. Was nicht vorrätig ist, beschaffen wir in der Regel in 5 bis 7 Werktagen. Bei seltenen Teilen oder anderen Modellen sagen wir Ihnen nach Ihrer Anfrage, was möglich ist.'] },
       { h: 'Teile, Zubehör und Einbau aus einer Hand', p: ['Wir beschaffen Teile und bauen sie in unserer Meisterwerkstatt in Hagen-Hohenlimburg direkt ein.'], links: [['Ersatzteile & Zubehör', '/ersatzteile-zubehoer-us'], ['Fahrgestellnummer lesen', '/fahrgestellnummer-vin-erklaert']] },
     ],
   },
@@ -393,7 +395,9 @@ export const blogExtras: Record<string, Extra> = {
   ] },
   'ersatzteile-fuer-us-fahrzeuge-finden': { faq: [
     ['Welche Angaben brauchen Sie für ein Ersatzteil?', 'Modell, Baujahr, Fahrgestellnummer sowie Motor und Ausstattung. Wenn vorhanden, auch die Teilenummer.'],
-    ['Wie lange dauert die Lieferung?', 'Das hängt vom Teil ab. Wir nennen Ihnen eine Einschätzung, sobald wir Ihre Angaben haben.'],
+    ['Wie lange dauert die Lieferung?', 'Für Pacifica und RAM haben wir vieles auf Lager. Was fehlt, beschaffen wir in der Regel in 5 bis 7 Werktagen. Bei seltenen Teilen sagen wir Ihnen nach Ihrer Anfrage, was möglich ist.'],
+    ['Haben Sie Teile für meinen Pacifica, RAM oder Silverado auf Lager?', 'Für Pacifica und RAM haben wir vieles auf Lager. Für den Silverado haben wir nicht viel vorrätig, Teile können wir aber beschaffen. Schicken Sie uns Ihre Angaben, dann sagen wir Ihnen, was verfügbar ist.'],
+    ['Bauen Sie die Teile auch ein?', 'Ja. Wir beschaffen Teile und bauen sie in unserer Meisterwerkstatt in Hagen-Hohenlimburg direkt ein.'],
   ] },
   'hu-au-us-fahrzeuge': { faq: [
     ['Kann ich die HU direkt bei Ihnen machen lassen?', 'Ja, wir sind Prüfstützpunkt des TÜV NORD und führen die Hauptuntersuchung in unserer Werkstatt in Hagen-Hohenlimburg durch.'],
