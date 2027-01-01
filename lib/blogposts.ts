@@ -258,7 +258,7 @@ export const blogPages: Page[] = [
     desc: 'Zoll und Einfuhrumsatzsteuer beim US-Import: Abgaben, Zollunbedenklichkeitsbescheinigung, Ablauf und was wir für Sie übernehmen. Autopartner GmbH, Hagen.',
     cta,
     blocks: [
-      { h: 'Welche Abgaben anfallen', p: ['Für einen Pkw aus einem Drittland wie den USA wird in der Regel ein Zoll von 10 Prozent erhoben. Dazu kommt Einfuhrumsatzsteuer von 19 Prozent. Die Abgaben können sich ändern, hier gelten die jeweils gültigen gesetzlichen Regelungen.'] },
+      { h: 'Welche Abgaben anfallen', p: ['Für einen Pkw aus einem Drittland wie den USA wird in der Regel ein Zoll von 10 Prozent erhoben. Dazu kommt Einfuhrumsatzsteuer von 19 Prozent. Diese Sätze nennt auch der Zoll in seinen Beispielen für Einfuhrabgaben.', 'Die Abgaben können sich ändern, hier gelten die jeweils gültigen gesetzlichen Regelungen. Für bestimmte Waren mit US-Ursprung hat die EU außerdem zusätzliche Zölle eingeführt, die zum Drittlandszollsatz und zur Einfuhrumsatzsteuer hinzukommen würden. Was bei Ihrem Fahrzeug anfällt, sagen wir Ihnen vorab.'], links: [['Zoll online: Beispiele für Einfuhrabgabensätze', 'https://www.zoll.de/SharedDocs/Boxen/DE/Fragen/0082_beispiele_zollsaetze.html?faqCalledDoc=153852&faqCalledDoc=153852'], ['Zoll online: Zusätzliche Zölle bei Handelsbeziehungen mit den USA', 'https://www.zoll.de/DE/Fachthemen/Zoelle/Antidumping-Ausgleichs-Zusatz-Zoelle/Handelsbeziehungen-mit-den-USA-Zusaetzliche-Zoelle-Schutzzoelle-und-Strafzoelle/handelsbeziehungen-mit-den-usa-zusaetzliche-zoelle-schutzzoelle-und-strafzoelle_node.html']] },
       { h: 'Der Weg durch den Zoll', ol: ['Das Fahrzeug erreicht den europäischen Hafen und wird beim Zoll angemeldet.', 'Der Zoll prüft die Unterlagen und setzt die Abgaben fest.', 'Nach Zahlung wird das Fahrzeug freigegeben.', 'Sie erhalten die Zollunbedenklichkeitsbescheinigung.'] },
       { h: 'Wofür die Zollunbedenklichkeitsbescheinigung gebraucht wird', p: ['Sie wird für die deutschen Fahrzeugpapiere benötigt, nicht für die TÜV-Abnahme. Für die Abnahme selbst braucht der TÜV den US-Title.'] },
       { h: 'Was wir für Sie übernehmen', p: ['Wir wickeln die Verzollung für Sie ab. Sie müssen sich nicht selbst mit Zollformularen und Behörden auseinandersetzen.'], links: [['Import und Umrüstung', '/import-umruestung'], ['TÜV und Homologation', '/tuev-und-homologation']] },
@@ -387,6 +387,7 @@ export const blogExtras: Record<string, Extra> = {
     ['Kann ich die Fahrzeughistorie vorher sehen?', 'Ja, für unsere angebotenen Fahrzeuge stellen wir auf Anfrage einen Carfax-Bericht zur Verfügung.'],
   ] },
   'zoll-und-einfuhrumsatzsteuer-us-import': { faq: [
+    ['Wie hoch sind Zoll und Einfuhrumsatzsteuer bei einem Pkw aus den USA?', 'In der Regel 10 Prozent Zoll und 19 Prozent Einfuhrumsatzsteuer. Diese Sätze nennt der Zoll für Pkw auf zoll.de. Es gelten die jeweils gültigen Regelungen. Was bei Ihrem Fahrzeug anfällt, sagen wir Ihnen vorab.'],
     ['Kümmern Sie sich um die Verzollung?', 'Ja, wir wickeln die Verzollung für Sie ab.'],
     ['Bleiben Zoll und Steuer immer gleich?', 'Nein. Es gelten die jeweils gültigen gesetzlichen Regelungen.'],
   ] },

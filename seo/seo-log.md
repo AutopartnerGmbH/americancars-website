@@ -69,3 +69,6 @@ Befunde:
 - Alle 19 Ratgeber-Artikel: neuer Titel-Tag (metaTitle, max. 60 Zeichen inkl. Marke entfällt); Überschrift (H1) und URLs unverändert. Vorher lagen alle Titel-Tags mit Zusatz „| American Cars" bei 62–102 Zeichen.
 - 11 ältere Artikel: „Weiterlesen"-Links zu je 3 verwandten Seiten ergänzt (keine neuen Aussagen).
 - Offen (Vorschau/Freigabe nötig): Kurzantwort + Datum für die 11 älteren; Zoll-Artikel ausbauen (amtliche Quelle); dünne Artikel (Ersatzteile, HU/AU, Umbauten, Checkliste) ergänzen. Max. 2 stark überarbeitete Inhalte pro Woche.
+
+## 01.01.2027 – Ratgeber Zoll überarbeitet (Inhalt 1 von 2 diese Woche)
+- /zoll-und-einfuhrumsatzsteuer-us-import: Quelle zoll.de (Beispiele Einfuhrabgabensätze: Pkw 10 % Zoll, 19 % EUSt) verlinkt; Hinweis auf zusätzliche Zölle für bestimmte US-Waren (Quelle zoll.de), ohne Aussage zum konkreten Fahrzeug; neue FAQ „Wie hoch sind Zoll und Einfuhrumsatzsteuer?". Freigabe Betreiber 01.01.2027.
