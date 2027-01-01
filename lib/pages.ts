@@ -1,5 +1,6 @@
 import { longtext } from './longtext';
 import { blogPages } from './blogposts';
+import { applyScheduled } from './scheduled';
 import { schluesselPage } from './schluessel';
 export type Block = { h?: string; p?: string[]; ul?: string[]; ol?: string[]; links?: [string, string][]; box?: string };
 export type Page = {
@@ -1526,4 +1527,7 @@ const basePages: Page[] = [
 
 export const pages: Page[] = [...basePages, schluesselPage, ...blogPages].map((p) => (longtext[p.slug] ? { ...p, blocks: [...p.blocks, ...longtext[p.slug]] } : p));
 
-export const getPage = (slug: string) => pages.find((p) => p.slug === slug);
+export const getPage = (slug: string) => {
+  const p = pages.find((x) => x.slug === slug);
+  return p ? applyScheduled(p) : p;
+};

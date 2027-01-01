@@ -76,3 +76,10 @@ Befunde:
 ## 01.01.2027 – Ratgeber Ersatzteile (Inhalt 2 von 2 diese Woche) + Korrektur Silverado
 - /ersatzteile-fuer-us-fahrzeuge-finden: Kurzantwort, Datum 01.01.2027 (Artikel-Schema), Lieferzeit-Abschnitt, FAQ angepasst und um zwei Fragen erweitert. Lagerbestand laut Inhaber: Pacifica und RAM vieles auf Lager, Silverado nicht (Teile beschaffbar). 5–7 Werktage nur als „in der Regel" (Aussage des Inhabers zum Pacifica).
 - Modellseite Silverado korrigiert: kein Lagerbestand, Teile beschaffbar; 5–7-Werktage-Angabe entfernt (war falsch übernommen).
+
+## 01.01.2027 – Geplante Veröffentlichung (lib/scheduled.ts)
+- Mechanismus: Ratgeber-Änderungen liegen fertig im Code und gehen automatisch zum festgelegten Zeitpunkt live (Seiten werden stündlich neu erzeugt). Takt: max. 2 stark überarbeitete Inhalte pro Woche (Montag).
+- Woche 1 (04.01.2027): us-fahrzeug-alltag, lohnt-sich-us-import – Kurzantwort + Datum.
+- Woche 2 (11.01.2027): fahrgestellnummer-vin-erklaert, checkliste-besichtigung-probefahrt – Kurzantwort + Datum.
+- Kurzantworten nur aus vorhandenem Artikeltext abgeleitet, keine neuen Fakten.
+- Noch offen (mit amtlicher Quelle + Freigabe): winterreifen-pickup-suv, title-arten-usa-erklaert, direkt-vom-schiff-kaufen, hu-au-us-fahrzeuge, umbauten-eintragung-felgen-hoeherlegung.
