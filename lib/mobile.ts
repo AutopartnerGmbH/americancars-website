@@ -116,20 +116,47 @@ export async function fetchMobile(): Promise<Vehicle[]> {
     .filter((v): v is Vehicle => !!v && !seen.has(v.slug) && !!seen.add(v.slug));
 }
 
-// Die Suchliste enthält nur das erste Foto. Alle weiteren Fotos kommen aus der Einzelabfrage des Inserats.
-export async function fetchMobileImages(slug: string): Promise<string[]> {
+const num = (v: unknown): number | null => {
+  const n = typeof v === 'string' ? Number(v.replace(',', '.')) : v;
+  return typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : null;
+};
+const de1 = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+// Verbrauch und CO2 ausschließlich so, wie mobile.de sie im Inserat führt. Fehlende Werte bleiben weg.
+export function emissionRows(j: Ad): [string, string][] {
+  const u = String(j.consumptionUnit ?? '').toUpperCase();
+  const unit = u.includes('KWH') ? 'kWh/100 km' : u.includes('KG') ? 'kg/100 km' : 'l/100 km';
+  const rows: [string, string][] = [];
+  const comb = num(j.consumptionCombined);
+  const inner = num(j.consumptionInner);
+  const outer = num(j.consumptionOuter);
+  const co2 = num(j.co2);
+  if (comb) rows.push(['Kraftstoffverbrauch kombiniert', `${de1(comb)} ${unit}`]);
+  if (inner && outer) rows.push(['innerorts / außerorts', `${de1(inner)} / ${de1(outer)} ${unit}`]);
+  if (co2) rows.push(['CO₂-Emissionen kombiniert', `${Math.round(co2)} g/km`]);
+  const cls = typeof j.energyEfficiencyClass === 'string' ? j.energyEfficiencyClass.trim() : '';
+  if (cls && co2) rows.push(['Effizienzklasse', cls]);
+  return rows;
+}
+
+// Die Suchliste enthält nur das erste Foto und weniger Felder. Alles Weitere kommt aus der Einzelabfrage des Inserats.
+export async function fetchMobileDetail(slug: string): Promise<{ images: string[]; emissions: [string, string][] }> {
+  const none = { images: [], emissions: [] };
   const id = slug.match(/-(\d+)$/)?.[1];
-  if (!id) return [];
+  if (!id) return none;
   try {
     const auth = 'Basic ' + Buffer.from(`${process.env.MOBILE_USER}:${process.env.MOBILE_PASS}`).toString('base64');
     const r = await fetch(`https://services.mobile.de/search-api/ad/${id}`, {
       headers: { Authorization: auth, Accept: 'application/vnd.de.mobile.api+json' },
       next: { revalidate: 900 },
     });
-    if (!r.ok) return [];
+    if (!r.ok) return none;
     const j = await r.json();
-    return (j.images ?? []).map((x: Ad) => x.xxl ?? x.xl ?? x.l).filter(Boolean).slice(0, 40);
+    return {
+      images: (j.images ?? []).map((x: Ad) => x.xxl ?? x.xl ?? x.l).filter(Boolean).slice(0, 40),
+      emissions: emissionRows(j),
+    };
   } catch {
-    return [];
+    return none;
   }
 }

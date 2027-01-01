@@ -1,4 +1,4 @@
-import { fetchMobile, fetchMobileImages } from '@/lib/mobile';
+import { fetchMobile, fetchMobileDetail } from '@/lib/mobile';
 
 export type Vehicle = {
   slug: string;
@@ -13,6 +13,7 @@ export type Vehicle = {
   images?: string[]; // alle Fotos (mobile.de), das erste ist auch `image`
   alt: string;
   specs: [string, string][];
+  emissions?: [string, string][]; // Verbrauch/CO2 laut mobile.de-Inserat, nur wenn geliefert
 };
 
 // Beispieldaten. Werden nur gezeigt, solange keine mobile.de-Zugangsdaten hinterlegt sind.
@@ -100,8 +101,10 @@ export async function getVehicles(): Promise<Vehicle[]> {
 export const getVehicle = async (slug: string) => {
   const v = (await getVehicles()).find((x) => x.slug === slug);
   if (v && process.env.MOBILE_USER && process.env.MOBILE_PASS) {
-    const imgs = await fetchMobileImages(slug);
-    if (imgs.length > 1) return { ...v, image: imgs[0], images: imgs };
+    const d = await fetchMobileDetail(slug);
+    const out = { ...v, ...(d.emissions.length ? { emissions: d.emissions } : {}) };
+    if (d.images.length > 1) return { ...out, image: d.images[0], images: d.images };
+    return out;
   }
   return v;
 };

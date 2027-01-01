@@ -83,6 +83,20 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
                 <div key={k}><dt>{k}</dt><dd>{val}</dd></div>
               ))}
             </dl>
+            {v.emissions && v.emissions.length > 0 && (
+              <>
+                <h2 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 8px' }}>Verbrauch und Emissionen</h2>
+                <dl className='specs'>
+                  {v.emissions.map(([k, val]) => (
+                    <div key={k}>
+                      <dt>{k}</dt>
+                      <dd>{val}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className='note' style={{ margin: '-14px 0 28px' }}>Angaben laut Inserat auf mobile.de.</p>
+              </>
+            )}
             <div className='acts2'>
               <a className='b1' href='tel:+492334808140'>Jetzt anrufen</a>
               <a className='b2' href='#anfrage'>Anfrage senden</a>

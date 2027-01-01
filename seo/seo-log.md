@@ -48,3 +48,4 @@ Befunde:
 - Startseite: Title "US-Cars kaufen in Hagen (NRW) | American Cars", H1 "US-Cars kaufen in Hagen – persönlich ausgewählt" | Keyword Hagen/NRW; ab 01.01.2027 mind. 4 Wochen nicht mehr ändern (Beobachtung)
 - Carfax: Title "Carfax-Bericht erklärt: Inhalt, Kosten, Abfrage | American Cars" (694 Impr./4 Klicks, CTR 0,6 %) | ab 01.01.2027 4 Wochen beobachten
 - Fahrzeugseiten: Title neu per lib/vehicleTitle.ts (≤60 Zeichen inkl. " | Hagen", ohne Werbezusätze, eindeutig: Farbe/km/Nr.), H1/Breadcrumb/Schema ohne Werbezusätze | vorher 76–90 Zeichen, 1 Duplikat
+- Fahrzeugseiten: Abschnitt "Verbrauch und Emissionen" aus mobile.de-Einzelabfrage (consumptionCombined/Inner/Outer, co2, energyEfficiencyClass); nur gezeigt, wenn mobile.de Werte liefert | Betreiber-Entscheidung 01.01.2027; Rechtslage Pkw-EnVKV offen (IHK/Verband/Anwalt)
