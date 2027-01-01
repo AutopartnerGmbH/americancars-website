@@ -93,4 +93,4 @@ Befunde:
 ## 01.01.2027 – Technik-Optimierung nach SEOPop-Analyse (Score 74)
 - Analyse: LCP mobil 5,0 s, CLS 0,17, 880 Bilder ohne width/height, LocalBusiness ohne geo, 4 Seiten mit doppelter Beschreibung, http→ 2 Hops.
 - Umgesetzt: Hero-Bild als WebP-Varianten (800/1280 px) mit srcset, sofort laden (eager, fetchPriority high); width/height an allen Fahrzeugbildern (Karten, Galerie, Vorschaubilder); Fahrzeug-Meta-Description enthält jetzt die Farbe (unterscheidet gleiche Modelle).
-- Offen: geo-Koordinaten im LocalBusiness (Koordinaten von Christoph nötig, nicht erfunden); http→https→www 2 Hops (Domain-Einstellung bei Vercel); kaputter Backlink auf /carfax/ prüfen; danach SEOPop-Report wiederholen (Vergleich).
+- 02.01.2027: geo-Koordinaten (51.3642242, 7.5828738, von Christoph) im LocalBusiness ergänzt. Offen: http→https→www 2 Hops (Domain-Einstellung bei Vercel); kaputter Backlink auf /carfax/ prüfen; danach SEOPop-Report wiederholen (Vergleich).

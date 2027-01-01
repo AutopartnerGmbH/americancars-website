@@ -62,6 +62,7 @@ const jsonLd = {
   paymentAccepted: 'Überweisung, EC-Karte, Bargeld',
   knowsLanguage: ['de', 'en'],
   areaServed: ['Hagen', 'Wetter', 'Herdecke', 'Iserlohn', 'Dortmund', 'Witten', 'Wuppertal', 'Sauerland', 'Ruhrgebiet'].map((n) => ({ '@type': 'City', name: n })),
+  geo: { '@type': 'GeoCoordinates', latitude: 51.3642242, longitude: 7.5828738 },
   hasMap: 'https://www.google.com/maps/search/?api=1&query=Autopartner+GmbH+Auf+dem+L%C3%B6lfert+37+Hagen',
   address: { '@type': 'PostalAddress', streetAddress: 'Auf dem Lölfert 37', postalCode: '58119', addressLocality: 'Hagen', addressRegion: 'NRW', addressCountry: 'DE' },
   sameAs: ['https://www.instagram.com/autopartner_american.cars/', 'https://www.youtube.com/@AutopartnerAmericanCars'],
