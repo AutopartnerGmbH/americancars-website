@@ -58,3 +58,6 @@ Befunde:
 - Pacifica: Select (nicht Limited), alle 7 Sitzplätze, Ersatzteile 5–7 Werktage (laut Inhaber), Garantie Intec AG (aus Homepage).
 - Silverado: neue Seite /modelle/chevrolet-silverado (Unikat, Vorbesitzer in Deutschland, Umrüstung/Papiere erfolgt). Umbauten nur in der Fahrzeuganzeige. In Sitemap über models-Liste.
 - Inseratstext: Kontaktdaten-Kopf robuster entfernt (RAM-Inserate).
+
+## 01.01.2027 – Modellseite Ford Mustang
+- Einleitung/Beschreibung auf aktuelle Fahrzeuge (Coupé 2015, Cabrio 2016, V6 3,7 l) angepasst; Block Papiere und Zulassung (USA, fertig umgerüstet, deutsche Papiere – laut Inhaber); FAQ neu, Verbrauch/Steuer/Versicherung ohne Zahlen. Hinweis: Seite nachpflegen, sobald die Fahrzeuge verkauft sind.
