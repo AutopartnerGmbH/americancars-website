@@ -152,6 +152,11 @@ export async function fetchMobileDetail(slug: string): Promise<{ images: string[
     });
     if (!r.ok) return none;
     const j = await r.json();
+    // TEMPORAER: nur Feldnamen und Verbrauchs-/CO2-Werte ins Server-Log (keine Zugangsdaten)
+    try {
+      const em = Object.fromEntries(Object.entries(j).filter(([k]) => /co2|consum|emiss|envkv|energy|wltp|fuel/i.test(k)));
+      console.log('[mobile-detail]', id, 'KEYS=' + Object.keys(j).join(','), 'EM=' + JSON.stringify(em));
+    } catch {}
     return {
       images: (j.images ?? []).map((x: Ad) => x.xxl ?? x.xl ?? x.l).filter(Boolean).slice(0, 40),
       emissions: emissionRows(j),
