@@ -21,6 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = hidden.includes(slug) ? undefined : getPage(slug);
+  if (p?.slug === 'carfax') return { title: { absolute: 'Carfax-Bericht erklärt: Inhalt, Kosten, Abfrage | American Cars' }, description: p.desc };
   return p ? { title: p.title, description: p.desc } : {};
 }
 

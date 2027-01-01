@@ -10,6 +10,7 @@ import { BASE } from '@/lib/url';
 import JsonLd, { crumbs } from '@/components/JsonLd';
 import Car from '@/components/Car';
 import { guidesFor } from '@/lib/ratgeber';
+import { cleanName, seoTitle } from '@/lib/vehicleTitle';
 
 export const revalidate = 900;
 
@@ -21,9 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const v = await getVehicle(slug);
   if (!v) return {};
+  const all = await getVehicles();
   return {
-    title: { absolute: `${v.name} kaufen in Hagen | American Cars` },
-    description: `${v.name}, ${v.meta}, ${v.price}. Finanzierung möglich, eigene Meisterwerkstatt. Autopartner GmbH American Cars in Hagen, Prüfstützpunkt des TÜV NORD.`,
+    title: { absolute: `${seoTitle(v, all)} | Hagen` },
+    description: `${cleanName(v.name)}, ${v.meta}, ${v.price}. Finanzierung möglich, eigene Meisterwerkstatt. Autopartner GmbH American Cars in Hagen, Prüfstützpunkt des TÜV NORD.`,
   };
 }
 
@@ -36,7 +38,7 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
   const ld = {
     '@context': 'https://schema.org',
     '@type': ['Product', 'Car'],
-    name: v.name,
+    name: cleanName(v.name),
     brand: { '@type': 'Brand', name: v.brand },
     description: v.meta,
     url: `${BASE}/fahrzeuge/${v.slug}`,
@@ -60,15 +62,15 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
 
   return (
     <main id='top'>
-      <JsonLd data={[ld, crumbs([['Fahrzeuge', '/fahrzeuge'], [v.name, `/fahrzeuge/${v.slug}`]])]} />
+      <JsonLd data={[ld, crumbs([['Fahrzeuge', '/fahrzeuge'], [cleanName(v.name), `/fahrzeuge/${v.slug}`]])]} />
       <div className='wrap crumbs'>
-        <a href='/'>Startseite</a> › <a href='/fahrzeuge'>Fahrzeuge</a> › {v.name}
+        <a href='/'>Startseite</a> › <a href='/fahrzeuge'>Fahrzeuge</a> › {cleanName(v.name)}
       </div>
       <section className='veh'>
         <div className='wrap two'>
           <Gallery images={v.images ?? (v.image ? [v.image] : [])} alt={v.alt} tag={v.tag} />
           <div className='info'>
-            <h1>{v.name}</h1>
+            <h1>{cleanName(v.name)}</h1>
             <p className='sub'>{v.meta}</p>
             <div className='priceline'>
               <b>{v.price}</b>

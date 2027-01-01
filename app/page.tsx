@@ -10,7 +10,7 @@ import { models } from '@/lib/models';
 import { activeCategories } from '@/lib/categories';
 import { site } from '@/lib/site';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = { title: { absolute: 'US-Cars kaufen in Hagen (NRW) | American Cars' }, alternates: { canonical: '/' } };
 export const revalidate = 3600;
 
 export default async function Home() {
@@ -36,7 +36,7 @@ export default async function Home() {
         </div>
         <div className='wrap h3-text'>
           <div className='h3-tuev'><TuevBadge /></div>
-          <h1>US-Fahrzeuge, <span className='mark'>persönlich ausgewählt.</span></h1>
+          <h1>US-Cars kaufen in Hagen – <span className='mark'>persönlich ausgewählt.</span></h1>
           <p>Unfallfreie Importe, Carfax-Bericht auf Anfrage und eigene Meisterwerkstatt. Seit {site.since} in Hagen.</p>
           <div className='acts'><a className='b1' href='/fahrzeuge'>Bestand ansehen</a></div>
         </div>

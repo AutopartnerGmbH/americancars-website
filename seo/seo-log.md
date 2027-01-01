@@ -45,3 +45,6 @@ Befunde:
 - 308-Weiterleitungen aus 404-Liste (Search Console, Stand 01.01.2027) | /startseite→/, /fahrzeugangebot→/fahrzeuge, /tipps-hinweise→/blog, /unfallautos-aus-den-usa→/title-arten-usa-erklaert, /fahrzeugangebote/ford/mustang/*→/modelle/ford-mustang, /fahrzeugangebote/*→/fahrzeuge | alte WordPress-URLs
 - Search-Console-Daten: nur 27.–30.12.2026 (neue Domain-Property): 164 Klicks, ~5.900 Impressionen, 83 % Klicks mobil; Startseite 99 Klicks; Carfax 694 Impr./4 Klicks; Zoll-Seite 313 Impr./1 Klick; ford-bronco 221 Impr.
 - Entscheidung Betreiber: Ratgeber ohne Personennamen (Autor "Autopartner GmbH")
+- Startseite: Title "US-Cars kaufen in Hagen (NRW) | American Cars", H1 "US-Cars kaufen in Hagen – persönlich ausgewählt" | Keyword Hagen/NRW; ab 01.01.2027 mind. 4 Wochen nicht mehr ändern (Beobachtung)
+- Carfax: Title "Carfax-Bericht erklärt: Inhalt, Kosten, Abfrage | American Cars" (694 Impr./4 Klicks, CTR 0,6 %) | ab 01.01.2027 4 Wochen beobachten
+- Fahrzeugseiten: Title neu per lib/vehicleTitle.ts (≤60 Zeichen inkl. " | Hagen", ohne Werbezusätze, eindeutig: Farbe/km/Nr.), H1/Breadcrumb/Schema ohne Werbezusätze | vorher 76–90 Zeichen, 1 Duplikat
