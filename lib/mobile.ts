@@ -145,9 +145,49 @@ export function emissionRows(j: Ad): [string, string][] {
   return rows;
 }
 
+// Ausstattungsmerkmale, die mobile.de als Ja/Nein-Felder führt. Unbekannte Felder werden nicht angezeigt.
+const FEATURE_DE: Record<string, string> = {
+  abs: 'ABS', airbag: 'Airbags', alarmSystem: 'Alarmanlage', alloyWheels: 'Leichtmetallfelgen', ambientLighting: 'Ambientebeleuchtung',
+  androidAuto: 'Android Auto', armRest: 'Armlehne', bluetooth: 'Bluetooth', carplay: 'Apple CarPlay', cargoBarrier: 'Trenngitter',
+  cdPlayer: 'CD-Player', centralLocking: 'Zentralverriegelung', daytimeRunningLamps: 'Tagfahrlicht', digitalCockpit: 'Digitales Cockpit',
+  distanceWarningSystem: 'Abstandswarner', dynamicChassisControl: 'Adaptives Fahrwerk', electricAdjustableSeats: 'Elektrisch verstellbare Sitze',
+  electricExteriorMirrors: 'Elektrische Außenspiegel', electricHeatedRearSeats: 'Sitzheizung hinten', electricHeatedSeats: 'Sitzheizung',
+  electricTailgate: 'Elektrische Heckklappe', electricWindows: 'Elektrische Fensterheber', esp: 'ESP', foldingExteriorMirrors: 'Anklappbare Außenspiegel',
+  frontFogLights: 'Nebelscheinwerfer', glareFreeHighBeam: 'Blendfreies Fernlicht', handsFreePhoneSystem: 'Freisprecheinrichtung',
+  headUpDisplay: 'Head-up-Display', heatedSteeringWheel: 'Lenkradheizung', hillStartAssist: 'Berganfahrassistent', immobilizer: 'Wegfahrsperre',
+  isofix: 'Isofix', keylessEntry: 'Schlüsselloser Zugang', laneDepartureWarning: 'Spurhalteassistent', leatherSteeringWheel: 'Lederlenkrad',
+  lightSensor: 'Lichtsensor', lumbarSupport: 'Lordosenstütze', memorySeats: 'Sitzspeicher', multifunctionalWheel: 'Multifunktionslenkrad',
+  onBoardComputer: 'Bordcomputer', panoramicGlassRoof: 'Panorama-Glasdach', powerAssistedSteering: 'Servolenkung', radio: 'Radio',
+  soundSystem: 'Soundsystem', speedControl: 'Tempomat', sportPackage: 'Sportpaket', startStopSystem: 'Start-Stopp-System', sunroof: 'Schiebedach',
+  tintedWindows: 'Abgedunkelte Scheiben', tirePressureMonitoring: 'Reifendruckkontrolle', touchscreen: 'Touchscreen',
+  tractionControlSystem: 'Traktionskontrolle', usb: 'USB-Anschluss', ventilatedSeats: 'Sitzbelüftung', voiceControl: 'Sprachsteuerung',
+  wirelessCharging: 'Kabelloses Laden', blindSpotMonitor: 'Totwinkel-Assistent', allSeasonTires: 'Ganzjahresreifen', summerTires: 'Sommerreifen',
+  metallic: 'Metallic-Lackierung',
+};
+const CAM: Record<string, string> = { CAM_360_DEGREES: '360°-Kamera', CAM_REAR: 'Rückfahrkamera', SENSORS_FRONT: 'Parksensoren vorne', SENSORS_REAR: 'Parksensoren hinten' };
+
+export function featureList(j: Ad): string[] {
+  const out: string[] = [];
+  for (const [k, label] of Object.entries(FEATURE_DE)) if (j[k] === true) out.push(label);
+  if (Array.isArray(j.parkingAssistants)) for (const p of j.parkingAssistants) if (CAM[p]) out.push(CAM[p]);
+  return out;
+}
+
+// Inseratstext von mobile.de ohne den Kontaktdaten-Kopf (steht auf der Seite bereits); sonst unverändert.
+export function descriptionLines(text: unknown): string[] {
+  let t = typeof text === 'string' ? text : '';
+  t = t.replace(/^\s*Kontaktdaten:[\s\S]*?Fahrzeugnummer für Anfragen:\s*\S+/i, '');
+  if (!t.includes('\n')) t = t.replace(/\s+-\s+/g, '\n');
+  const lines = t.split('\n').map((x) => x.replace(/^\s*-\s*/, '').trim());
+  const out: string[] = [];
+  for (const l of lines) if (l || (out.length && out[out.length - 1])) out.push(l);
+  while (out.length && !out[out.length - 1]) out.pop();
+  return out.filter((l, i) => l || i > 0);
+}
+
 // Die Suchliste enthält nur das erste Foto und weniger Felder. Alles Weitere kommt aus der Einzelabfrage des Inserats.
-export async function fetchMobileDetail(slug: string): Promise<{ images: string[]; emissions: [string, string][] }> {
-  const none = { images: [], emissions: [] };
+export async function fetchMobileDetail(slug: string): Promise<{ images: string[]; emissions: [string, string][]; features: string[]; description: string[] }> {
+  const none = { images: [], emissions: [], features: [], description: [] };
   const id = slug.match(/-(\d+)$/)?.[1];
   if (!id) return none;
   try {
@@ -158,15 +198,11 @@ export async function fetchMobileDetail(slug: string): Promise<{ images: string[
     });
     if (!r.ok) return none;
     const j = await r.json();
-    // TEMPORAER: Inseratstext und gesetzte Ausstattungsmerkmale (oeffentliche Inseratsdaten) ins Server-Log
-    try {
-      const on = Object.entries(j).filter(([, v]) => v === true).map(([k]) => k).join(',');
-      const other = Object.fromEntries(['trimLine', 'modelRange', 'interiorColor', 'interiorType', 'manufacturerColorName', 'headlightType', 'trailerCouplingType', 'parkingAssistants', 'climatisation', 'warranty', 'deliveryDate'].map((k) => [k, j[k]]));
-      console.log('[mobile-text]', id, 'TRUE=' + on, 'OTHER=' + JSON.stringify(other), 'DESC=' + JSON.stringify(String(j.plainTextDescription ?? '').slice(0, 1800)));
-    } catch {}
     return {
       images: (j.images ?? []).map((x: Ad) => x.xxl ?? x.xl ?? x.l).filter(Boolean).slice(0, 40),
       emissions: emissionRows(j),
+      features: featureList(j),
+      description: descriptionLines(j.plainTextDescription),
     };
   } catch {
     return none;

@@ -110,7 +110,21 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
           <div className='desc'>
             <span className='eyebrow'>Fahrzeugbeschreibung</span>
             <h2>Ausstattung &amp; Details</h2>
-            <p>Ausstattung, weitere Fotos und Details zu diesem Fahrzeug senden wir Ihnen auf Anfrage gern zu.</p>
+            {v.description && v.description.length > 0 ? (
+              v.description.map((l, i) => (l ? <p key={i}>{l}</p> : <br key={i} />))
+            ) : (
+              <p>Ausstattung, weitere Fotos und Details zu diesem Fahrzeug senden wir Ihnen auf Anfrage gern zu.</p>
+            )}
+            {v.features && v.features.length > 0 && (
+              <>
+                <h3 style={{ margin: '28px 0 10px', fontSize: 16 }}>Ausstattung auf einen Blick</h3>
+                <ul style={{ columns: '2 220px', margin: '0 0 16px', paddingLeft: 18 }}>
+                  {v.features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              </>
+            )}
             <p>Unsere Fahrzeuge werden nach unseren Standards geprüft. Fragen zur Historie, zur Garantie, zu Zulassung oder Lieferung beantworten wir Ihnen persönlich.</p>
           </div>
           <form className='form js-form' noValidate>

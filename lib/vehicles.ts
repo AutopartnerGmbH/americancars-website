@@ -13,6 +13,8 @@ export type Vehicle = {
   images?: string[]; // alle Fotos (mobile.de), das erste ist auch `image`
   alt: string;
   specs: [string, string][];
+  features?: string[]; // Ausstattung laut mobile.de
+  description?: string[]; // Inseratstext (Zeilen)
   emissions?: [string, string][]; // Verbrauch/CO2 laut mobile.de-Inserat, nur wenn geliefert
 };
 
@@ -102,7 +104,12 @@ export const getVehicle = async (slug: string) => {
   const v = (await getVehicles()).find((x) => x.slug === slug);
   if (v && process.env.MOBILE_USER && process.env.MOBILE_PASS) {
     const d = await fetchMobileDetail(slug);
-    const out = { ...v, ...(d.emissions.length ? { emissions: d.emissions } : {}) };
+    const out = {
+      ...v,
+      ...(d.emissions.length ? { emissions: d.emissions } : {}),
+      ...(d.features.length ? { features: d.features } : {}),
+      ...(d.description.length ? { description: d.description } : {}),
+    };
     if (d.images.length > 1) return { ...out, image: d.images[0], images: d.images };
     return out;
   }
