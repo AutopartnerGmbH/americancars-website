@@ -38,3 +38,7 @@ Befunde:
 - Carfax: Gilt der kostenlose Bericht nur für eigene Fahrzeuge?
 - Ratgeber: Namentlicher Autor (z. B. Kfz-Meister) freigegeben?
 - /Blog (großes B): nur per Proxy/Middleware lösbar, geringe Priorität
+
+## 2027-01-01
+- auto.americancars.de | Domain im Vercel-Projekt angelegt, Host-Regel 308 auf https://www.americancars.de/modelle/chrysler-pacifica | Subdomain führte ins Leere, hatte Ranking (chrysler import deutschland, Position 2). Offen: Strato-CNAME "auto" auf cname.vercel-dns.com setzen (Betreiber)
+- Entscheidungen Betreiber: Neuwagen-Pflichtangaben aus den mobile.de-Inseraten übernehmen; Gratis-Carfax nur für eigene angebotene Fahrzeuge

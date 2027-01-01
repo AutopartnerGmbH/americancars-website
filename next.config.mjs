@@ -36,6 +36,7 @@ const nextConfig = {
       { source: '/fahrzeugangebote', destination: '/fahrzeuge', permanent: true },
       { source: '/fahrzeugueberblick', destination: '/fahrzeuge', permanent: true },
       { source: '/index', destination: '/', permanent: true },
+      { source: '/:path*', has: [{ type: 'host', value: 'auto.americancars.de' }], destination: 'https://www.americancars.de/modelle/chrysler-pacifica', permanent: true },
       { source: '/ford-bronco', destination: '/fahrzeuge/marke/ford', permanent: true },
       { source: '/blog-einzelseiten-layout/chrysler-pacifica', destination: '/modelle/chrysler-pacifica', permanent: true },
     ];
