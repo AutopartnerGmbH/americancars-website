@@ -1,6 +1,6 @@
 import Gallery from '@/components/Gallery';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { getVehicle, getVehicles, priceNum } from '@/lib/vehicles';
 import Finanzierung from '@/components/Finanzierung';
 import FavButton from '@/components/Fav';
@@ -32,7 +32,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Fahrzeug({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const v = await getVehicle(slug);
-  if (!v) notFound();
+  if (!v) {
+    // Fahrzeug nicht mehr bei mobile.de (verkauft): auf passende Übersicht weiterleiten statt 404
+    if (/ram|silverado|sierra|f-?150|tundra/.test(slug)) redirect('/fahrzeuge/kategorie/pickup');
+    if (/pacifica|voyager|caravan/.test(slug)) redirect('/modelle/chrysler-pacifica');
+    if (/mustang/.test(slug)) redirect('/modelle/ford-mustang');
+    redirect('/fahrzeuge');
+  }
   const vehicles = await getVehicles();
   const pn = priceNum(v);
   const ld = {
