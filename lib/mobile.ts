@@ -122,20 +122,26 @@ const num = (v: unknown): number | null => {
 };
 const de1 = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-// Verbrauch und CO2 ausschließlich so, wie mobile.de sie im Inserat führt. Fehlende Werte bleiben weg.
+// Verbrauch und CO2 ausschließlich so, wie mobile.de sie im Inserat führt
+// (emissions.combined.{co2,co2Class}, consumptions.fuel.{combined,city,suburban,rural,highway}). Fehlende Werte bleiben weg.
 export function emissionRows(j: Ad): [string, string][] {
-  const u = String(j.consumptionUnit ?? '').toUpperCase();
-  const unit = u.includes('KWH') ? 'kWh/100 km' : u.includes('KG') ? 'kg/100 km' : 'l/100 km';
+  const f = j.consumptions?.fuel ?? {};
+  const em = j.emissions?.combined ?? {};
+  const unit = String(j.fuel ?? '').toUpperCase().includes('ELECTRIC') ? 'kWh/100 km' : 'l/100 km';
   const rows: [string, string][] = [];
-  const comb = num(j.consumptionCombined);
-  const inner = num(j.consumptionInner);
-  const outer = num(j.consumptionOuter);
-  const co2 = num(j.co2);
-  if (comb) rows.push(['Kraftstoffverbrauch kombiniert', `${de1(comb)} ${unit}`]);
-  if (inner && outer) rows.push(['innerorts / außerorts', `${de1(inner)} / ${de1(outer)} ${unit}`]);
+  const add = (label: string, v: unknown) => {
+    const n = num(v);
+    if (n) rows.push([label, `${de1(n)} ${unit}`]);
+  };
+  add('Kraftstoffverbrauch kombiniert', f.combined);
+  add('Verbrauch Stadt (innerorts)', f.city);
+  add('Verbrauch Stadtrand', f.suburban);
+  add('Verbrauch Landstraße', f.rural);
+  add('Verbrauch Autobahn', f.highway);
+  const co2 = num(em.co2);
   if (co2) rows.push(['CO₂-Emissionen kombiniert', `${Math.round(co2)} g/km`]);
-  const cls = typeof j.energyEfficiencyClass === 'string' ? j.energyEfficiencyClass.trim() : '';
-  if (cls && co2) rows.push(['Effizienzklasse', cls]);
+  const cls = typeof em.co2Class === 'string' ? em.co2Class.trim() : '';
+  if (co2 && cls) rows.push(['CO₂-Klasse', cls]);
   return rows;
 }
 
@@ -152,11 +158,6 @@ export async function fetchMobileDetail(slug: string): Promise<{ images: string[
     });
     if (!r.ok) return none;
     const j = await r.json();
-    // TEMPORAER: nur Feldnamen und Verbrauchs-/CO2-Werte ins Server-Log (keine Zugangsdaten)
-    try {
-      const em = Object.fromEntries(Object.entries(j).filter(([k]) => /co2|consum|emiss|envkv|energy|wltp|fuel/i.test(k)));
-      console.log('[mobile-detail]', id, 'KEYS=' + Object.keys(j).join(','), 'EM=' + JSON.stringify(em));
-    } catch {}
     return {
       images: (j.images ?? []).map((x: Ad) => x.xxl ?? x.xl ?? x.l).filter(Boolean).slice(0, 40),
       emissions: emissionRows(j),
