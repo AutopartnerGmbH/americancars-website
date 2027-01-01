@@ -70,6 +70,27 @@ export const models: Model[] = [
     ],
   },
   {
+    slug: 'ford-bronco',
+    brandSlug: 'ford',
+    name: 'Ford Bronco',
+    match: /bronco/i,
+    title: 'Ford Bronco kaufen in Hagen',
+    desc: 'Ford Bronco kaufen in Hagen: Geländewagen aus den USA, fertig umgerüstet mit deutschen Papieren, Carfax-Bericht auf Anfrage, Meisterwerkstatt und Prüfstützpunkt des TÜV NORD.',
+    lead: 'Die Ford Bronco ist ein Geländewagen aus den USA. Unsere Broncos stammen aus den USA und werden bei uns in Hagen fertig umgerüstet und mit deutschen Fahrzeugpapieren verkauft.',
+    blocks: [
+      { h: 'Die Bronco bei uns', p: ['Unsere Broncos stammen aus den USA. Wir importieren sie selbst und kennen sie aus Verkauf, Import und Werkstatt. Motor, Ausstattung und Ausführung des aktuellen Fahrzeugs finden Sie in der Fahrzeuganzeige.'] },
+      { h: 'Papiere und Zulassung', p: ['Die Bronco ist ein US-Fahrzeug und hat deshalb keine COC-Papiere. Wie alle unsere Fahrzeuge verkaufen wir sie fertig umgerüstet und mit deutschen Fahrzeugpapieren. Umrüstung und TÜV-Abnahme erledigen wir in Hagen als Prüfstützpunkt des TÜV NORD.'], links: [['So läuft der Import', '/import-umruestung'], ['TÜV und Homologation', '/tuev-und-homologation']] },
+      { h: 'Service aus einer Hand', p: ['Nach dem Kauf betreuen wir Ihre Bronco in unserer Meisterwerkstatt: Wartung und Reparatur, Klimaservice, Motordiagnose sowie Umbau und Tuning.'], links: [['Werkstatt und Service', '/werkstatt-service'], ['Carfax-Fahrzeughistorie', '/carfax']] },
+    ],
+    faq: [
+      ['Gibt es COC-Papiere für die Bronco?', 'Nein. Die Bronco ist ein US-Fahrzeug und hat keine COC-Papiere. Wir verkaufen sie fertig umgerüstet und mit deutschen Fahrzeugpapieren.'],
+      ['Woher stammen Ihre Broncos?', 'Unsere Broncos stammen aus den USA.'],
+      ['Welche Bronco haben Sie aktuell?', 'Aktuell haben wir einen Bronco Big Bend mit V6-Motor. Die Angaben finden Sie in der Fahrzeuganzeige.'],
+      ['Bekomme ich einen Carfax-Bericht?', 'Für unsere eigenen Fahrzeuge erhalten Sie auf Anfrage einen Carfax-Bericht kostenlos.'],
+      ['Kann ich eine andere Bronco importieren lassen?', 'Ja. Wir importieren nahezu alle Marken und Modelle. Rechnen Sie insgesamt mit mindestens drei Monaten.'],
+    ],
+  },
+  {
     slug: 'chrysler-pacifica',
     brandSlug: 'chrysler',
     name: 'Chrysler Pacifica',

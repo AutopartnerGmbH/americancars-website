@@ -43,7 +43,7 @@ const nextConfig = {
       { source: '/fahrzeugangebote/ford/mustang/:path*', destination: '/modelle/ford-mustang', permanent: true },
       { source: '/fahrzeugangebote/:path+', destination: '/fahrzeuge', permanent: true },
       { source: '/:path*', has: [{ type: 'host', value: 'auto.americancars.de' }], destination: 'https://www.americancars.de/modelle/chrysler-pacifica', permanent: true },
-      { source: '/ford-bronco', destination: '/fahrzeuge/marke/ford', permanent: true },
+      { source: '/ford-bronco', destination: '/modelle/ford-bronco', permanent: true },
       { source: '/blog-einzelseiten-layout/chrysler-pacifica', destination: '/modelle/chrysler-pacifica', permanent: true },
     ];
   },
