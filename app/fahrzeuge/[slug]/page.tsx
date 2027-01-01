@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const all = await getVehicles();
   return {
     title: { absolute: `${seoTitle(v, all)} | Hagen` },
-    description: `${cleanName(v.name)}, ${v.meta}, ${v.price}. Finanzierung möglich, eigene Meisterwerkstatt. Autopartner GmbH American Cars in Hagen, Prüfstützpunkt des TÜV NORD.`,
+    description: `${cleanName(v.name)}, ${v.meta}${(v.specs.find(([k]) => k === 'Farbe') ?? [])[1] ? `, ${v.specs.find(([k]) => k === 'Farbe')![1]}` : ''}, ${v.price}. Finanzierung möglich, eigene Meisterwerkstatt. Autopartner GmbH American Cars in Hagen, Prüfstützpunkt des TÜV NORD.`,
   };
 }
 

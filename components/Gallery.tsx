@@ -55,7 +55,7 @@ export default function Gallery({ images, alt, tag }: { images: string[]; alt: s
     <div className='galw'>
       <div className='gal' {...swipe}>
         <button type='button' ref={opener} className='galmain' onClick={() => setOpen(true)} aria-label={`Foto ${i + 1} von ${n} vergrößern`}>
-          <img src={images[i]} alt={`${alt}, Foto ${i + 1} von ${n}`} />
+          <img src={images[i]} alt={`${alt}, Foto ${i + 1} von ${n}`} width={1200} height={900} fetchPriority='high' />
         </button>
         <span className='tag'>{tag}</span>
         {n > 1 && (
@@ -70,7 +70,7 @@ export default function Gallery({ images, alt, tag }: { images: string[]; alt: s
         <div className='thumbs'>
           {images.map((src, k) => (
             <button type='button' key={src} className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={`Foto ${k + 1} anzeigen`} aria-current={k === i}>
-              <img src={size(src, 240)} alt={`${alt}, Vorschau ${k + 1}`} loading='lazy' />
+              <img src={size(src, 240)} alt={`${alt}, Vorschau ${k + 1}`} width={240} height={180} loading='lazy' />
             </button>
           ))}
         </div>

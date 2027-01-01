@@ -27,7 +27,7 @@ export default async function Home() {
     <main id='top'>
       <section className='hero3'>
         <div className='h3-img'>
-          <Photo src='/img/hero.jpg' alt='Schwarzer Chrysler Pacifica von Autopartner American Cars auf der Autobahn' />
+          <Photo src='/img/hero.jpg' srcSet='/img/hero-800.webp 800w, /img/hero-1280.webp 1280w, /img/hero.jpg 1672w' sizes='100vw' width={1672} height={941} priority alt='Schwarzer Chrysler Pacifica von Autopartner American Cars auf der Autobahn' />
           {hero ? (
             <a className='hero-chip' href={`/fahrzeuge/${hero.slug}`}>Chrysler Pacifica ab {hero.price} →</a>
           ) : (

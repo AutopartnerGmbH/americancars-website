@@ -89,3 +89,8 @@ Befunde:
 - W4 (25.01.): title-arten-usa-erklaert (Kurzantwort ohne Salvage-Satz), direkt-vom-schiff-kaufen (Kurzantwort ohne Zeitangaben).
 - W5 (01.02.): umbauten-eintragung-felgen-hoeherlegung (Kurzantwort nur aus Artikeltext; vom Inhaber noch nicht einzeln bestätigt).
 - Mechanismus erweitert: scheduled.ts kann jetzt auch blocks und FAQ ersetzen (applyScheduledFaq).
+
+## 01.01.2027 – Technik-Optimierung nach SEOPop-Analyse (Score 74)
+- Analyse: LCP mobil 5,0 s, CLS 0,17, 880 Bilder ohne width/height, LocalBusiness ohne geo, 4 Seiten mit doppelter Beschreibung, http→ 2 Hops.
+- Umgesetzt: Hero-Bild als WebP-Varianten (800/1280 px) mit srcset, sofort laden (eager, fetchPriority high); width/height an allen Fahrzeugbildern (Karten, Galerie, Vorschaubilder); Fahrzeug-Meta-Description enthält jetzt die Farbe (unterscheidet gleiche Modelle).
+- Offen: geo-Koordinaten im LocalBusiness (Koordinaten von Christoph nötig, nicht erfunden); http→https→www 2 Hops (Domain-Einstellung bei Vercel); kaputter Backlink auf /carfax/ prüfen; danach SEOPop-Report wiederholen (Vergleich).
