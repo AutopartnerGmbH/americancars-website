@@ -176,7 +176,14 @@ export function featureList(j: Ad): string[] {
 // Inseratstext von mobile.de ohne den Kontaktdaten-Kopf (steht auf der Seite bereits); sonst unverändert.
 export function descriptionLines(text: unknown): string[] {
   let t = typeof text === 'string' ? text : '';
-  t = t.replace(/^\s*Kontaktdaten:[\s\S]*?Fahrzeugnummer für Anfragen:\s*\S+/i, '');
+  t = t.replace(/\r/g, '');
+  // Kontaktdaten-Kopf entfernen: bis einschließlich der Fahrzeugnummer für Anfragen
+  t = t.replace(/Kontaktdaten\s*:[\s\S]*?Fahrzeugnummer\s+für\s+Anfragen\s*:\s*\S+/i, '');
+  // Falls die Fahrzeugnummer-Zeile anders aufgebaut ist: Zeilen mit Telefon, Mail, WhatsApp, Web, YouTube entfernen
+  t = t
+    .split('\n')
+    .filter((l) => !/^\s*-?\s*(Kontaktdaten|Telefon|Mail|E-?Mail|WhatsApp|Web|YouTube|Fahrzeugnummer für Anfragen)\s*:/i.test(l))
+    .join('\n');
   if (!t.includes('\n')) t = t.replace(/\s+-\s+/g, '\n');
   const lines = t.split('\n').map((x) => x.replace(/^\s*-\s*/, '').trim());
   const out: string[] = [];
