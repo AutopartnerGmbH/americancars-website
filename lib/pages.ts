@@ -5,6 +5,7 @@ export type Block = { h?: string; p?: string[]; ul?: string[]; ol?: string[]; li
 export type Page = {
   slug: string;
   title: string;
+  metaTitle?: string; // Titel-Tag für Google (max. 60 Zeichen), falls kürzer als die Überschrift
   eyebrow: string;
   lead: string;
   desc: string;

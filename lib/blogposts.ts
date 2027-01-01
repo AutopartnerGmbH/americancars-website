@@ -7,6 +7,7 @@ export const blogPages: Page[] = [
   {
     slug: "us-auto-kaufen-nrw",
     title: "US-Auto kaufen in NRW: Worauf es beim Händler ankommt",
+    metaTitle: "US-Auto in NRW kaufen: Worauf es beim Händler ankommt",
     eyebrow: 'Ratgeber',
     date: '2026-12-28',
     answer: "Beim Kauf eines US-Autos in NRW zählen vor allem ein klarer Kaufablauf, eine Werkstatt vor Ort, eine saubere Fahrzeughistorie und ein Händler, der Import, Umrüstung und TÜV-Abnahme selbst begleitet. Fragen Sie nach der Fahrzeughistorie (Carfax), nach dem Title und nach dem Garantieumfang. Lassen Sie sich Kaufpreis, Anzahlung und Übergabe schriftlich bestätigen.",
@@ -26,6 +27,7 @@ export const blogPages: Page[] = [
   {
     slug: "ford-mustang-import-oder-haendlerkauf",
     title: "Ford Mustang aus den USA: Import oder Händlerkauf?",
+    metaTitle: "Ford Mustang aus den USA: Import oder Händlerkauf?",
     eyebrow: 'Ratgeber',
     date: '2026-12-28',
     answer: "Einen Ford Mustang können Sie selbst importieren oder aus einem Händlerbestand kaufen. Beim Import rechnen Sie mit mindestens drei Monaten und brauchen Umrüstung, Zollunterlagen und TÜV-Abnahme. Ein Bestandsfahrzeug ist bereits verzollt, umgerüstet und abgenommen. Welcher Weg günstiger ist, hängt vom Einzelfall ab.",
@@ -45,6 +47,7 @@ export const blogPages: Page[] = [
   {
     slug: "chrysler-pacifica-alltag-wartung",
     title: "Chrysler Pacifica: Alltag, Wartung und Ersatzteile",
+    metaTitle: "Chrysler Pacifica: Alltag, Wartung und Ersatzteile",
     eyebrow: 'Ratgeber',
     date: '2026-12-28',
     answer: "Der Chrysler Pacifica ist ein geräumiger Van für Familien. Klären Sie vor dem Kauf Stellplatz, Versicherung und Steuer. Wartung, Diagnose und Teilebeschaffung übernimmt unsere Meisterwerkstatt in Hagen. Importierte Pacifica rüsten wir für die deutsche Zulassung um und begleiten die TÜV-Abnahme.",
@@ -64,6 +67,7 @@ export const blogPages: Page[] = [
   {
     slug: "tuev-zulassung-us-import-hagen",
     title: "TÜV und Zulassung beim US-Import: Ablauf in Hagen",
+    metaTitle: "TÜV und Zulassung beim US-Import: Ablauf in Hagen",
     eyebrow: 'Ratgeber',
     date: '2026-12-28',
     answer: "Ein US-Importfahrzeug braucht eine TÜV-Vollabnahme nach § 21 StVZO. Vorher wird die lichttechnische Einrichtung umgerüstet und die Abgasuntersuchung gemacht. Für die deutschen Fahrzeugpapiere brauchen Sie die Zollunbedenklichkeitsbescheinigung und die Rechnung oder den Kaufvertrag. Wir sind Prüfstützpunkt des TÜV NORD in Hagen.",
@@ -82,6 +86,7 @@ export const blogPages: Page[] = [
   {
     slug: "pickups-anhaengelast-eintragung-winter",
     title: "Ford F-150 und andere Pickups: Anhängelast, Eintragung, Winter",
+    metaTitle: "Ford F-150 und Pickups: Anhängelast, Eintragung, Winter",
     eyebrow: 'Ratgeber',
     date: '2026-12-28',
     answer: "Bei einem US-Pickup zählen die Werte, die in den deutschen Fahrzeugpapieren eingetragen sind, nicht die Angaben aus den USA. Das gilt auch für die Anhängelast. Für den Winter brauchen Sie Reifen mit dem Alpine-Symbol. Klären Sie Eintragungen für Umbauten vor dem Kauf.",
@@ -101,6 +106,7 @@ export const blogPages: Page[] = [
   {
     slug: "us-fahrzeug-finanzieren-leasen",
     title: "US-Fahrzeug finanzieren oder leasen: Was gilt?",
+    metaTitle: "US-Fahrzeug finanzieren oder leasen: Was gilt?",
     eyebrow: 'Ratgeber',
     date: '2026-12-28',
     answer: "Finanzierung und Leasing sind bei uns über verschiedene Bankpartner möglich, für Privat- und Gewerbekunden. Wir berechnen Ihnen ein individuelles Angebot. Bei einer Finanzierung stellen wir vor der Probefahrt eine Finanzierungsanfrage. Eine Reservierung auf Zuruf gibt es nicht, im Kaufvertrag wird eine Anzahlung vereinbart.",
@@ -120,6 +126,7 @@ export const blogPages: Page[] = [
   {
     slug: "wartung-us-fahrzeug-inspektion",
     title: "Wartung beim US-Fahrzeug: Inspektion, Diagnose und Warnsignale",
+    metaTitle: "US-Fahrzeug warten: Inspektion, Diagnose, Warnsignale",
     eyebrow: 'Ratgeber',
     date: '2026-12-28',
     answer: "US-Fahrzeuge werden in einer Meisterwerkstatt nach Herstellervorgaben gewartet. Halten Sie Service- und Ölwechselintervalle ein, denn amerikanische Motoren gelten dann als robust. Lassen Sie Warnleuchten, ungewohnte Geräusche und Gerüche zeitnah prüfen. Wartung in einer freien Meisterwerkstatt ist grundsätzlich zulässig.",
@@ -138,6 +145,7 @@ export const blogPages: Page[] = [
   {
     slug: 'dodge-ram-1500-kaufen',
     title: 'Dodge RAM 1500 kaufen: Kosten, Zulassung, Unterhalt',
+    metaTitle: "Dodge RAM 1500 kaufen: Kosten, Zulassung, Unterhalt",
     eyebrow: 'Ratgeber',
     date: '2026-12-28',
     answer: 'Einen Dodge RAM 1500 können Sie als Fahrzeug aus dem Bestand oder als Import kaufen. Bestandsfahrzeuge sind bereits verzollt, umgerüstet und vom TÜV abgenommen, ein Import dauert dagegen insgesamt mindestens drei Monate. Steuer, Versicherung und Verbrauch hängen vom Motor und vom Fahrzeug ab. Prüfen Sie sie deshalb vor dem Kauf im Einzelfall.',
@@ -158,6 +166,8 @@ export const blogPages: Page[] = [
   {
     slug: 'us-fahrzeug-alltag',
     title: 'US-Auto im Alltag: Sieben Annahmen auf dem Prüfstand',
+    metaTitle: "US-Auto im Alltag: Sieben Annahmen auf dem Prüfstand",
+    more: [["US-Fahrzeug finanzieren oder leasen: Was gilt?", "/us-fahrzeug-finanzieren-leasen"], ["Wartung beim US-Fahrzeug: Inspektion, Diagnose und Warnsignale", "/wartung-us-fahrzeug-inspektion"], ["Checkliste: Besichtigung und Probefahrt eines US-Fahrzeugs", "/checkliste-besichtigung-probefahrt"]],
     eyebrow: 'Ratgeber',
     lead: 'Über amerikanische Fahrzeuge kursieren viele Meinungen: zu groß, zu durstig, Ersatzteile kaum zu bekommen. Was davon stimmt, hängt vom Modell und von der Werkstatt ab. Ein nüchterner Blick auf sieben typische Annahmen.',
     desc: 'US-Auto im Alltag: Größe, Verbrauch, Werkstatt, Ersatzteile, Steuer und Versicherung. Sieben verbreitete Annahmen im Check. Autopartner GmbH American Cars, Hagen.',
@@ -175,6 +185,8 @@ export const blogPages: Page[] = [
   {
     slug: 'winterreifen-pickup-suv',
     title: 'Winterreifen für Pickup und SUV: Pflicht, Größe, Sensoren',
+    metaTitle: "Winterreifen für Pickup und SUV: Pflicht und Größe",
+    more: [["Ford F-150 und andere Pickups: Anhängelast, Eintragung, Winter", "/pickups-anhaengelast-eintragung-winter"], ["Reifenservice", "/reifenservice"], ["Umbauten am US-Fahrzeug: Das müssen Sie vor Felgen und Höherlegung klären", "/umbauten-eintragung-felgen-hoeherlegung"]],
     eyebrow: 'Ratgeber',
     lead: 'Große US-Fahrzeuge stellen an den Reifensatz besondere Anforderungen: hohes Gewicht, große Räder und meist eine Reifendruckkontrolle. Das sollten Sie vor dem Winter wissen.',
     desc: 'Winterreifen für Pickup und SUV: situative Winterreifenpflicht, Alpine-Symbol, Last- und Geschwindigkeitsindex, RDKS-Sensoren, Wechsel und Einlagerung. Autopartner GmbH, Hagen.',
@@ -190,6 +202,8 @@ export const blogPages: Page[] = [
   {
     slug: 'fahrgestellnummer-vin-erklaert',
     title: 'Fahrgestellnummer (VIN) lesen: Was die 17 Zeichen verraten',
+    metaTitle: "Fahrgestellnummer (VIN) lesen: Was die 17 Zeichen verraten",
+    more: [["Carfax", "/carfax"], ["US-Title erklärt: Clean, Salvage, Rebuilt und MSO", "/title-arten-usa-erklaert"], ["Checkliste: Besichtigung und Probefahrt eines US-Fahrzeugs", "/checkliste-besichtigung-probefahrt"]],
     eyebrow: 'Ratgeber',
     lead: 'Jedes Fahrzeug trägt eine eindeutige Nummer. Wer sie lesen kann, erkennt Herkunft und Modelljahr und kann Angaben in den Papieren schnell gegenprüfen.',
     desc: 'Fahrgestellnummer (VIN) bei US-Fahrzeugen: Aufbau, Herkunftsland, Modelljahr, Prüfziffer, Fundorte und Abgleich mit den Papieren. Autopartner GmbH American Cars, Hagen.',
@@ -204,6 +218,8 @@ export const blogPages: Page[] = [
   {
     slug: 'title-arten-usa-erklaert',
     title: 'US-Title erklärt: Clean, Salvage, Rebuilt und MSO',
+    metaTitle: "US-Title erklärt: Clean, Salvage, Rebuilt und MSO",
+    more: [["Fahrgestellnummer (VIN) lesen: Was die 17 Zeichen verraten", "/fahrgestellnummer-vin-erklaert"], ["Carfax", "/carfax"], ["Lohnt sich ein US-Import? Für wen und für wen nicht", "/lohnt-sich-us-import"]],
     eyebrow: 'Ratgeber',
     lead: 'Der Title ist das wichtigste Dokument eines US-Fahrzeugs. Er sagt, wem das Fahrzeug gehört und in welchem Status es sich befindet.',
     desc: 'US-Title erklärt: Clean, Salvage, Rebuilt, MSO, Pfandvermerk und Bedeutung für Import und TÜV-Abnahme. Autopartner GmbH American Cars, Hagen.',
@@ -219,6 +235,8 @@ export const blogPages: Page[] = [
   {
     slug: 'direkt-vom-schiff-kaufen',
     title: 'Direkt vom Schiff kaufen: Vom Hafen bis zur Übergabe',
+    metaTitle: "Direkt vom Schiff kaufen: Vom Hafen zur Übergabe",
+    more: [["Import & Umrüstung", "/import-umruestung"], ["Zoll und Einfuhrumsatzsteuer beim US-Import: Das müssen Sie wissen", "/zoll-und-einfuhrumsatzsteuer-us-import"], ["TÜV und Zulassung beim US-Import: Ablauf in Hagen", "/tuev-zulassung-us-import-hagen"]],
     eyebrow: 'Ratgeber',
     lead: 'Bei vielen unserer Fahrzeuge steht der Kauf fest, noch bevor sie in Hagen eintreffen. Hier sehen Sie, wie der Weg vom amerikanischen Hafen bis zu Ihnen aussieht.',
     desc: 'Fahrzeug direkt vom Schiff kaufen: Ablauf von der Überfahrt bis zur Übergabe, Dauer, Umrüstung, Abnahme und Tipps. Autopartner GmbH American Cars, Hagen.',
@@ -233,6 +251,8 @@ export const blogPages: Page[] = [
   {
     slug: 'zoll-und-einfuhrumsatzsteuer-us-import',
     title: 'Zoll und Einfuhrumsatzsteuer beim US-Import: Das müssen Sie wissen',
+    metaTitle: "Zoll und Einfuhrumsatzsteuer beim US-Import erklärt",
+    more: [["Import & Umrüstung", "/import-umruestung"], ["Direkt vom Schiff kaufen: Vom Hafen bis zur Übergabe", "/direkt-vom-schiff-kaufen"], ["Lohnt sich ein US-Import? Für wen und für wen nicht", "/lohnt-sich-us-import"]],
     eyebrow: 'Ratgeber',
     lead: 'Wer ein Fahrzeug aus den USA nach Deutschland holt, muss es verzollen. Wir erklären, welche Abgaben anfallen und welche Papiere Sie danach in der Hand halten.',
     desc: 'Zoll und Einfuhrumsatzsteuer beim US-Import: Abgaben, Zollunbedenklichkeitsbescheinigung, Ablauf und was wir für Sie übernehmen. Autopartner GmbH, Hagen.',
@@ -247,6 +267,8 @@ export const blogPages: Page[] = [
   {
     slug: 'ersatzteile-fuer-us-fahrzeuge-finden',
     title: 'Ersatzteile für US-Fahrzeuge: So kommen Sie schnell zum passenden Teil',
+    metaTitle: "Ersatzteile für US-Fahrzeuge schnell finden",
+    more: [["Werkstatt & Service", "/werkstatt-service"], ["Wartung beim US-Fahrzeug: Inspektion, Diagnose und Warnsignale", "/wartung-us-fahrzeug-inspektion"], ["Ersatzteile und Zubehör für US-Fahrzeuge", "/ersatzteile-zubehoer-us"]],
     eyebrow: 'Ratgeber',
     lead: 'Bei amerikanischen Fahrzeugen entscheiden oft Details wie Motor, Baujahr und Ausstattung darüber, welches Teil passt. Mit den richtigen Angaben spart man sich Fehlbestellungen.',
     desc: 'Ersatzteile für US-Fahrzeuge finden: benötigte Angaben, Original- und Nachrüstteile, Lieferzeit. Autopartner GmbH American Cars, Hagen.',
@@ -261,6 +283,8 @@ export const blogPages: Page[] = [
   {
     slug: 'hu-au-us-fahrzeuge',
     title: 'HU und AU beim US-Fahrzeug: Ablauf und Vorbereitung',
+    metaTitle: "HU und AU beim US-Fahrzeug: Ablauf und Vorbereitung",
+    more: [["TÜV und Zulassung beim US-Import: Ablauf in Hagen", "/tuev-zulassung-us-import-hagen"], ["HU und AU in Hagen", "/hu-au-hagen"], ["Wartung beim US-Fahrzeug: Inspektion, Diagnose und Warnsignale", "/wartung-us-fahrzeug-inspektion"]],
     eyebrow: 'Ratgeber',
     lead: 'Auch US-Fahrzeuge müssen regelmäßig zur Hauptuntersuchung. Bei uns erledigen Sie das direkt vor Ort.',
     desc: 'HU und AU beim US-Fahrzeug: Intervall, Dauer, Vorbereitung und Prüfung beim Prüfstützpunkt des TÜV NORD in Hagen-Hohenlimburg. Autopartner GmbH American Cars.',
@@ -275,6 +299,8 @@ export const blogPages: Page[] = [
   {
     slug: 'umbauten-eintragung-felgen-hoeherlegung',
     title: 'Umbauten am US-Fahrzeug: Das müssen Sie vor Felgen und Höherlegung klären',
+    metaTitle: "Umbauten am US-Fahrzeug: Felgen und Höherlegung klären",
+    more: [["TÜV & Homologation", "/tuev-und-homologation"], ["Fahrwerksumbau und Höherlegung", "/fahrwerksumbau-hoeherlegung"], ["Winterreifen für Pickup und SUV: Pflicht, Größe, Sensoren", "/winterreifen-pickup-suv"]],
     eyebrow: 'Ratgeber',
     lead: 'Felgen, Fahrwerk, Auspuff: US-Fahrzeuge werden gern individualisiert. Entscheidend ist, dass Umbauten zulässig sind und die Betriebserlaubnis bestehen bleibt.',
     desc: 'Umbauten am US-Fahrzeug: Felgen, Höherlegung, Betriebserlaubnis, Gutachten, ABE und Abstimmung mit dem TÜV. Autopartner GmbH American Cars, Hagen.',
@@ -289,6 +315,8 @@ export const blogPages: Page[] = [
   {
     slug: 'checkliste-besichtigung-probefahrt',
     title: 'Checkliste: Besichtigung und Probefahrt eines US-Fahrzeugs',
+    metaTitle: "Checkliste: Besichtigung und Probefahrt US-Fahrzeug",
+    more: [["US-Auto kaufen in NRW: Worauf es beim Händler ankommt", "/us-auto-kaufen-nrw"], ["Carfax", "/carfax"], ["Autokauf: vom Kauf bis zur Übergabe", "/kauf-und-uebergabe"]],
     eyebrow: 'Ratgeber',
     lead: 'Wer weiß, worauf er achten muss, trifft die Kaufentscheidung sicherer. Diese Checkliste hilft Ihnen bei Besichtigung und Probefahrt.',
     desc: 'Checkliste für Besichtigung und Probefahrt eines US-Fahrzeugs: Papiere, Historie, Karosserie, Technik und Probefahrt. Autopartner GmbH American Cars, Hagen.',
@@ -303,6 +331,8 @@ export const blogPages: Page[] = [
   {
     slug: 'lohnt-sich-us-import',
     title: 'Lohnt sich ein US-Import? Für wen und für wen nicht',
+    metaTitle: "Lohnt sich ein US-Import? Für wen und für wen nicht",
+    more: [["Import & Umrüstung", "/import-umruestung"], ["Zoll und Einfuhrumsatzsteuer beim US-Import: Das müssen Sie wissen", "/zoll-und-einfuhrumsatzsteuer-us-import"], ["US-Title erklärt: Clean, Salvage, Rebuilt und MSO", "/title-arten-usa-erklaert"]],
     eyebrow: 'Ratgeber',
     lead: 'Ein Fahrzeug aus den USA kann eine sehr gute Entscheidung sein. Es kann aber auch unnötig kompliziert werden. Entscheidend ist, was Sie suchen und wie viel Zeit Sie mitbringen.',
     desc: 'Lohnt sich ein US-Import? Für wen sich der Import eignet, wann ein Fahrzeug aus dem Bestand besser passt und was beim Import dazukommt. Autopartner GmbH American Cars, Hagen.',

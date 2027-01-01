@@ -64,3 +64,8 @@ Befunde:
 
 ## 01.01.2027 – Mustang-Seite passt sich dem Bestand an
 - Lead, Fahrzeug-Block und erste FAQ der Mustang-Seite werden aus den aktuellen mobile.de-Inseraten erzeugt (Baujahr, Coupé/Cabrio, V6 3,7 l, unfallfrei nur wenn in allen Inseraten angegeben). Kein Mustang im Bestand: Hinweis „Aktuell steht kein Mustang bei uns". Aktualisierung alle 15 Minuten, kein manuelles Nachpflegen.
+
+## 01.01.2027 – Ratgeber: Titel und Weiterlesen
+- Alle 19 Ratgeber-Artikel: neuer Titel-Tag (metaTitle, max. 60 Zeichen inkl. Marke entfällt); Überschrift (H1) und URLs unverändert. Vorher lagen alle Titel-Tags mit Zusatz „| American Cars" bei 62–102 Zeichen.
+- 11 ältere Artikel: „Weiterlesen"-Links zu je 3 verwandten Seiten ergänzt (keine neuen Aussagen).
+- Offen (Vorschau/Freigabe nötig): Kurzantwort + Datum für die 11 älteren; Zoll-Artikel ausbauen (amtliche Quelle); dünne Artikel (Ersatzteile, HU/AU, Umbauten, Checkliste) ergänzen. Max. 2 stark überarbeitete Inhalte pro Woche.
