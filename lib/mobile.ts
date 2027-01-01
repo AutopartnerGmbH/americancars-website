@@ -158,6 +158,12 @@ export async function fetchMobileDetail(slug: string): Promise<{ images: string[
     });
     if (!r.ok) return none;
     const j = await r.json();
+    // TEMPORAER: Inseratstext und gesetzte Ausstattungsmerkmale (oeffentliche Inseratsdaten) ins Server-Log
+    try {
+      const on = Object.entries(j).filter(([, v]) => v === true).map(([k]) => k).join(',');
+      const other = Object.fromEntries(['trimLine', 'modelRange', 'interiorColor', 'interiorType', 'manufacturerColorName', 'headlightType', 'trailerCouplingType', 'parkingAssistants', 'climatisation', 'warranty', 'deliveryDate'].map((k) => [k, j[k]]));
+      console.log('[mobile-text]', id, 'TRUE=' + on, 'OTHER=' + JSON.stringify(other), 'DESC=' + JSON.stringify(String(j.plainTextDescription ?? '').slice(0, 1800)));
+    } catch {}
     return {
       images: (j.images ?? []).map((x: Ad) => x.xxl ?? x.xl ?? x.l).filter(Boolean).slice(0, 40),
       emissions: emissionRows(j),
