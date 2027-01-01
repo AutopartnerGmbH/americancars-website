@@ -42,3 +42,6 @@ Befunde:
 ## 2027-01-01
 - auto.americancars.de | Domain im Vercel-Projekt angelegt, Host-Regel 308 auf https://www.americancars.de/modelle/chrysler-pacifica | Subdomain führte ins Leere, hatte Ranking (chrysler import deutschland, Position 2). Offen: Strato-CNAME "auto" auf cname.vercel-dns.com setzen (Betreiber)
 - Entscheidungen Betreiber: Neuwagen-Pflichtangaben aus den mobile.de-Inseraten übernehmen; Gratis-Carfax nur für eigene angebotene Fahrzeuge
+- 308-Weiterleitungen aus 404-Liste (Search Console, Stand 01.01.2027) | /startseite→/, /fahrzeugangebot→/fahrzeuge, /tipps-hinweise→/blog, /unfallautos-aus-den-usa→/title-arten-usa-erklaert, /fahrzeugangebote/ford/mustang/*→/modelle/ford-mustang, /fahrzeugangebote/*→/fahrzeuge | alte WordPress-URLs
+- Search-Console-Daten: nur 27.–30.12.2026 (neue Domain-Property): 164 Klicks, ~5.900 Impressionen, 83 % Klicks mobil; Startseite 99 Klicks; Carfax 694 Impr./4 Klicks; Zoll-Seite 313 Impr./1 Klick; ford-bronco 221 Impr.
+- Entscheidung Betreiber: Ratgeber ohne Personennamen (Autor "Autopartner GmbH")
