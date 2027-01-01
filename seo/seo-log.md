@@ -52,3 +52,9 @@ Befunde:
 - Fahrzeugseiten: mobile.de-Inseratstext (ohne Kontaktdaten-Kopf) und Ausstattung ("Ausstattung auf einen Blick", deutsche Bezeichnungen, nur bekannte Felder) statt "auf Anfrage" | eigener Inhalt je Fahrzeug, Betreiber-Freigabe 01.01.2027
 - Verkaufte Fahrzeuge: nicht mehr vorhandene /fahrzeuge/<slug> leiten (307) auf Kategorie/Modellseite bzw. /fahrzeuge statt 404 | Fahrzeuge verschwinden automatisch, sobald das mobile.de-Inserat entfernt ist (Abfrage alle 15 Min.); keine 30-Tage-Anzeige (Betreiber-Entscheidung 01.01.2027)
 - Neue Modellseite /modelle/ford-bronco (Titel "Ford Bronco kaufen in Hagen | American Cars", FAQ inkl. COC, Sitemap); /ford-bronco leitet jetzt dorthin (vorher /fahrzeuge/marke/ford) | 221 Impressionen auf /ford-bronco; Angaben laut Betreiber: Broncos aus den USA, keine COC-Papiere, Verkauf fertig umgerüstet mit deutschen Papieren; keine Aussagen zu Verbrauch/Steuer/Versicherung
+
+## 01.01.2027 – Modellseiten RAM, Pacifica, Silverado
+- RAM 1500: Titel/Beschreibung überarbeitet; Blöcke Sport oder Rebel, Zulassung und Anhängelast (Lkw-Zulassung, 3,5 t, laut Inhaber); FAQ neu. Sonntagsfahrverbot-Frage auf Wunsch weggelassen.
+- Pacifica: Select (nicht Limited), alle 7 Sitzplätze, Ersatzteile 5–7 Werktage (laut Inhaber), Garantie Intec AG (aus Homepage).
+- Silverado: neue Seite /modelle/chevrolet-silverado (Unikat, Vorbesitzer in Deutschland, Umrüstung/Papiere erfolgt). Umbauten nur in der Fahrzeuganzeige. In Sitemap über models-Liste.
+- Inseratstext: Kontaktdaten-Kopf robuster entfernt (RAM-Inserate).
