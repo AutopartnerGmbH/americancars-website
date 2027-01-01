@@ -61,3 +61,6 @@ Befunde:
 
 ## 01.01.2027 – Modellseite Ford Mustang
 - Einleitung/Beschreibung auf aktuelle Fahrzeuge (Coupé 2015, Cabrio 2016, V6 3,7 l) angepasst; Block Papiere und Zulassung (USA, fertig umgerüstet, deutsche Papiere – laut Inhaber); FAQ neu, Verbrauch/Steuer/Versicherung ohne Zahlen. Hinweis: Seite nachpflegen, sobald die Fahrzeuge verkauft sind.
+
+## 01.01.2027 – Mustang-Seite passt sich dem Bestand an
+- Lead, Fahrzeug-Block und erste FAQ der Mustang-Seite werden aus den aktuellen mobile.de-Inseraten erzeugt (Baujahr, Coupé/Cabrio, V6 3,7 l, unfallfrei nur wenn in allen Inseraten angegeben). Kein Mustang im Bestand: Hinweis „Aktuell steht kein Mustang bei uns". Aktualisierung alle 15 Minuten, kein manuelles Nachpflegen.

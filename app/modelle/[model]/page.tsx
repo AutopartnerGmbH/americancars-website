@@ -17,9 +17,11 @@ export async function generateMetadata({ params }: { params: Promise<{ model: st
 
 export default async function ModelPage({ params }: { params: Promise<{ model: string }> }) {
   const { model } = await params;
-  const m = getModel(model);
-  if (!m) notFound();
-  const list = (await getVehicles()).filter((v) => m.match.test(v.name));
+  const base = getModel(model);
+  if (!base) notFound();
+  const all = await getVehicles();
+  const list = all.filter((v) => base.match.test(v.name));
+  const m = base.dyn ? { ...base, ...base.dyn(all, base) } : base;
   return (
     <main id='top'>
       <JsonLd data={crumbs([['Fahrzeuge', '/fahrzeuge'], [m.name, `/modelle/${m.slug}`]])} />

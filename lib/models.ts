@@ -1,4 +1,5 @@
 import type { Block } from '@/lib/pages';
+import type { Vehicle } from '@/lib/vehicles';
 
 export type Model = {
   slug: string;
@@ -10,6 +11,8 @@ export type Model = {
   lead: string;
   blocks: Block[];
   faq: [string, string][];
+  // Passt Text und Fragen an den aktuellen Bestand an (mobile.de); Rückgabe überschreibt die Felder.
+  dyn?: (list: Vehicle[], base: Model) => Partial<Pick<Model, 'lead' | 'blocks' | 'faq'>>;
 };
 
 const check: Block = {
@@ -57,10 +60,10 @@ export const models: Model[] = [
     name: 'Ford Mustang',
     match: /mustang/i,
     title: 'Ford Mustang kaufen in Hagen',
-    desc: 'Ford Mustang kaufen in Hagen: Coupé und Cabrio mit V6 aus den USA, fertig umgerüstet mit deutschen Papieren, Carfax-Bericht auf Anfrage, Meisterwerkstatt und Prüfstützpunkt des TÜV NORD.',
-    lead: 'Der Ford Mustang ist der Klassiker unter den amerikanischen Sportwagen. Aktuell haben wir einen Mustang 2015 als Coupé und einen Mustang 2016 als Cabrio, beide mit V6-Motor (3,7 Liter).',
+    desc: 'Ford Mustang kaufen in Hagen: Coupé und Cabrio aus den USA, fertig umgerüstet mit deutschen Papieren, Carfax-Bericht auf Anfrage, Meisterwerkstatt und Prüfstützpunkt des TÜV NORD.',
+    lead: 'Der Ford Mustang ist der Klassiker unter den amerikanischen Sportwagen. Wir bieten ihn als Coupé und Cabrio an, je nach Verfügbarkeit.',
     blocks: [
-      { h: 'Unsere Mustang', p: ['Beide Fahrzeuge sind als unfallfrei inseriert. Die genaue Ausstattung jedes Fahrzeugs finden Sie in der Fahrzeuganzeige.'] },
+      { h: 'Unsere Mustang', p: ['Motor und Ausstattung unterscheiden sich von Fahrzeug zu Fahrzeug. Die Angaben finden Sie in der jeweiligen Fahrzeuganzeige.'] },
       { h: 'Papiere und Zulassung', p: ['Unsere Mustang stammen aus den USA. Wie alle unsere Fahrzeuge verkaufen wir sie fertig umgerüstet und mit deutschen Fahrzeugpapieren. Umrüstung und TÜV-Abnahme erledigen wir in Hagen als Prüfstützpunkt des TÜV NORD.'], links: [['So läuft der Import', '/import-umruestung'], ['TÜV und Homologation', '/tuev-und-homologation']] },
       { h: 'Der Mustang in unserer Werkstatt', p: ['Wartung, Reifen und Fahrwerk erledigen wir in unserer Meisterwerkstatt in Hagen-Hohenlimburg. Umbauten wie Felgen oder Fahrwerk klären wir vorab mit dem TÜV.'], links: [['Umbauten, Felgen und Höherlegung', '/umbauten-eintragung-felgen-hoeherlegung']] },
       check,
@@ -68,13 +71,42 @@ export const models: Model[] = [
       { h: 'Ersatzschlüssel', p: ['Für Ford Mustang, Chevrolet Camaro und Dodge Challenger fertigen wir auch Ersatzschlüssel.'], links: [['Mehr zum Ersatzschlüssel-Service', '/ersatzschluessel-us-fahrzeuge']] },
     ],
     faq: [
-      ['Gibt es den Mustang als Coupé und als Cabrio?', 'Ja. Aktuell haben wir ein Coupé (2015) und ein Cabrio (2016). Was verfügbar ist, sehen Sie unten auf dieser Seite.'],
-      ['Welchen Motor haben Ihre Mustang?', 'Beide aktuellen Fahrzeuge haben den V6-Motor mit 3,7 Litern.'],
+      ['Gibt es den Mustang als Coupé und als Cabrio?', 'Ja, wir bieten beide Karosserieformen an, je nach aktuellem Bestand. Was verfügbar ist, sehen Sie unten auf dieser Seite.'],
       ['Sind die Fahrzeuge fertig zugelassen?', 'Unsere Mustang stammen aus den USA und werden wie alle unsere Fahrzeuge fertig umgerüstet und mit deutschen Fahrzeugpapieren verkauft.'],
       ['Bekomme ich einen Carfax-Bericht?', 'Für unsere eigenen Fahrzeuge erhalten Sie auf Anfrage einen Carfax-Bericht kostenlos.'],
       ['Kann ich Felgen oder Fahrwerk ändern lassen?', 'Ja. Wir klären jeden Umbau vorab mit dem TÜV, damit er zulässig und eingetragen ist.'],
       ['Was muss ich bei Verbrauch, Versicherung und Steuer beachten?', 'Fragen Sie uns vor dem Kauf. Wir beraten Sie gern zum konkreten Fahrzeug.'],
     ],
+    dyn: (list, base) => {
+      const mu = list.filter((v) => /mustang/i.test(v.name));
+      if (!mu.length) {
+        return { lead: 'Der Ford Mustang ist der Klassiker unter den amerikanischen Sportwagen. Aktuell steht kein Mustang bei uns. Sprechen Sie uns an, wir suchen ihn gern für Sie.' };
+      }
+      const n = mu.length;
+      const items = mu.map((v) => ({
+        y: v.name.match(/\b(19|20)\d{2}\b/)?.[0],
+        body: /cabrio|convertible/i.test(v.name) ? 'Cabrio' : 'Coupé',
+      }));
+      const allV6 = mu.every((v) => /\bV6\b/i.test(v.name));
+      const all37 = allV6 && mu.every((v) => /3[.,]7/.test(v.name));
+      const engine = allV6 ? `${n === 1 ? ' mit' : n === 2 ? ', beide mit' : ', alle mit'} V6-Motor${all37 ? ' (3,7 Liter)' : ''}` : '';
+      const lead = `Der Ford Mustang ist der Klassiker unter den amerikanischen Sportwagen. Aktuell haben wir ${items.map((i) => `einen Mustang${i.y ? ' ' + i.y : ''} als ${i.body}`).join(' und ')}${engine}.`;
+      const unfall = mu.every((v) => /unfallfrei/i.test(v.name));
+      const kinds = [...new Set(items.map((i) => i.body))];
+      const first: [string, string][] = [[
+        'Gibt es den Mustang als Coupé und als Cabrio?',
+        kinds.length === 2
+          ? `Ja. Aktuell haben wir ${items.map((i) => `ein ${i.body}${i.y ? ' (' + i.y + ')' : ''}`).join(' und ')}. Was verfügbar ist, sehen Sie unten auf dieser Seite.`
+          : `Wir bieten beide Karosserieformen an, je nach aktuellem Bestand. Aktuell haben wir ein ${kinds[0]}. Was verfügbar ist, sehen Sie unten auf dieser Seite.`,
+      ]];
+      if (allV6) first.push(['Welchen Motor haben Ihre Mustang?', `${n === 1 ? 'Das aktuelle Fahrzeug hat' : 'Die aktuellen Fahrzeuge haben'} den V6-Motor${all37 ? ' mit 3,7 Litern' : ''}.`]);
+      const rest = base.faq.slice(1);
+      const who = n === 1 ? 'Das Fahrzeug ist' : n === 2 ? 'Beide Fahrzeuge sind' : 'Alle Fahrzeuge sind';
+      const blocks = base.blocks.map((b, i) => i === 0 && unfall
+        ? { h: 'Unsere Mustang', p: [`${who} als unfallfrei inseriert. Die genaue Ausstattung finden Sie in der Fahrzeuganzeige.`] }
+        : b);
+      return { lead, faq: [...first, ...rest], blocks };
+    },
   },
   {
     slug: 'ford-bronco',
