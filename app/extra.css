@@ -363,3 +363,5 @@ body:has(.mbar){padding-bottom:calc(71px + env(safe-area-inset-bottom))}
 body:has(.mbar) .fab{display:none}
 }
 @media(max-width:350px){.mbar{gap:6px;padding-left:8px;padding-right:8px}.mbar a{font-size:12px;gap:4px}.mbar svg{width:15px;height:15px}}
+
+@media(max-width:1180px){.menu{top:var(--menu-top,64px)}}

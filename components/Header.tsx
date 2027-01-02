@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { nav as items } from '@/lib/nav';
 import { site } from '@/lib/site';
 import { FavCount } from '@/components/Fav';
@@ -7,9 +7,22 @@ import { FavCount } from '@/components/Fav';
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [subOpen, setSubOpen] = useState<string | null>(null);
+  const bar = useRef<HTMLElement>(null);
+
+  // Das Handy-Menü beginnt genau unter der Kopfzeile, auch wenn darüber ein Hinweis (Notice) steht.
+  useEffect(() => {
+    const el = bar.current;
+    if (!open || !el) return;
+    const set = () => el.style.setProperty('--menu-top', `${Math.round(el.getBoundingClientRect().bottom)}px`);
+    set();
+    const ro = new ResizeObserver(set); // z. B. Hinweis wird bei offenem Menü geschlossen
+    ro.observe(document.body);
+    return () => ro.disconnect();
+  }, [open]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    // Scrollsperre am html-Element: am body würde die mitlaufende Kopfzeile samt Schließen-Knopf verschwinden.
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     const rs = () => window.innerWidth > 1180 && setOpen(false);
     document.addEventListener('keydown', esc);
@@ -21,7 +34,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className={'bar' + (open ? ' open' : '')} id='bar'>
+    <header ref={bar} className={'bar' + (open ? ' open' : '')} id='bar'>
       <div className='wrap bar-in'>
         <a className='brand' href='/' aria-label='Autopartner American Cars – Startseite'>
           {/* eslint-disable-next-line @next/next/no-img-element */}
