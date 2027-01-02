@@ -341,3 +341,25 @@ section.s-b{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%);margin-top:-36px;p
 .post .answer p{margin:0;font-weight:600}
 .relgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
 @media (max-width:900px){.relgrid{grid-template-columns:1fr}}
+
+/* Cookie-Fenster, kompakte Ansicht: Ablehnen und Akzeptieren bewusst gleich gestaltet */
+.consent-k{padding:16px}
+.consent-k .consent-b{border-top:0;padding-top:0}
+.consent-k .consent-b button{min-height:44px}
+.consent-k .consent-b button.yes{grid-column:auto;background:transparent;color:#fff}
+.consent-k .consent-l{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}
+.consent-k .consent-l a,.consent-k .consent-l button{font:400 12px/1.5 Montserrat,sans-serif;color:#C9CACC;padding:8px 0;border:0;text-decoration:underline}
+@media(max-width:640px){.consent-k{left:12px;right:12px;bottom:12px}}
+
+/* Feste Kontaktleiste auf Fahrzeugseiten (Handy und Tablet); liegt unter dem aufgeklappten Menue */
+.mbar{display:none}
+#anfrageformular{scroll-margin-top:90px}
+@media(max-width:900px){
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:19;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#151618;border-top:1px solid #3A3D42}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;font-weight:600;font-size:13px;border:1px solid var(--yellow);color:#fff;text-decoration:none}
+.mbar a.p{background:var(--yellow);color:#16171a}
+.mbar span{display:flex}.mbar svg{width:18px;height:18px}
+body:has(.mbar){padding-bottom:calc(71px + env(safe-area-inset-bottom))}
+body:has(.mbar) .fab{display:none}
+}
+@media(max-width:350px){.mbar{gap:6px;padding-left:8px;padding-right:8px}.mbar a{font-size:12px;gap:4px}.mbar svg{width:15px;height:15px}}

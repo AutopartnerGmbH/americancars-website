@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { getVehicle, getVehicles, priceNum } from '@/lib/vehicles';
 import Finanzierung from '@/components/Finanzierung';
 import FavButton from '@/components/Fav';
+import KontaktLeiste from '@/components/KontaktLeiste';
 import { site } from '@/lib/site';
 
 import { BASE } from '@/lib/url';
@@ -133,7 +134,7 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
             )}
             <p>Unsere Fahrzeuge werden nach unseren Standards geprüft. Fragen zur Historie, zur Garantie, zu Zulassung oder Lieferung beantworten wir Ihnen persönlich.</p>
           </div>
-          <form className='form js-form' noValidate>
+          <form className='form js-form' id='anfrageformular' noValidate>
             <h3>Anfrage zu diesem Fahrzeug</h3>
             <div className='r2'>
               <label className='f'>Name<input type='text' name='name' autoComplete='name' /></label>
@@ -176,6 +177,7 @@ export default async function Fahrzeug({ params }: { params: Promise<{ slug: str
           </div>
         </section>
       )}
+      <KontaktLeiste name={cleanName(v.name)} price={v.price} slug={v.slug} />
     </main>
   );
 }

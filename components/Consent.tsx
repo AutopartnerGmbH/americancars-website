@@ -51,6 +51,7 @@ function read(): Choice | null {
 
 export default function Consent() {
   const [open, setOpen] = useState(false);
+  const [detail, setDetail] = useState(false); // kompakte Ansicht zuerst, Einzelauswahl auf Wunsch
   const [stat, setStat] = useState(false);
   const [mkt, setMkt] = useState(false);
   useEffect(() => {
@@ -63,7 +64,7 @@ export default function Consent() {
     }
     const click = (e: Event) => {
       const el = (e.target as HTMLElement).closest('#cookie-settings');
-      if (el) { e.preventDefault(); setOpen(true); }
+      if (el) { e.preventDefault(); setDetail(true); setOpen(true); }
     };
     document.addEventListener('click', click);
     return () => document.removeEventListener('click', click);
@@ -80,6 +81,25 @@ export default function Consent() {
   // Ohne hinterlegte Werbe-IDs wird kein Banner angezeigt (es wird nichts geladen).
   if (!GA && !META) return null;
   if (!open) return null;
+  const all = { stat: !!GA, mkt: !!META };
+  const none = { stat: false, mkt: false };
+  if (!detail) {
+    const dienste = [GA && 'Statistik (Google Analytics)', META && 'Marketing (Meta-Pixel)'].filter(Boolean).join(' und ');
+    return (
+      <div className='consent consent-k' role='dialog' aria-label='Datenschutz-Einstellungen'>
+        <div className='consent-t'>Ihre Privatsphäre</div>
+        <p>{dienste} laden wir nur, wenn Sie es erlauben. Jederzeit änderbar im Seitenfuß.</p>
+        <div className='consent-b'>
+          <button type='button' className='no' onClick={() => save(none)}>Alle ablehnen</button>
+          <button type='button' className='yes' onClick={() => save(all)}>Alle akzeptieren</button>
+        </div>
+        <div className='consent-l'>
+          <button type='button' onClick={() => setDetail(true)}>Einzeln auswählen</button>
+          <a href='/datenschutz'>Datenschutz</a><a href='/impressum'>Impressum</a>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className='consent' role='dialog' aria-label='Datenschutz-Einstellungen'>
       <div className='consent-t'>Ihre Privatsphäre</div>
@@ -101,9 +121,9 @@ export default function Consent() {
         </div>
       )}
       <div className='consent-b'>
-        <button type='button' onClick={() => save({ stat: false, mkt: false })}>Alle ablehnen</button>
+        <button type='button' onClick={() => save(none)}>Alle ablehnen</button>
         <button type='button' onClick={() => save({ stat: !!GA && stat, mkt: !!META && mkt })}>Auswahl speichern</button>
-        <button type='button' className='yes' onClick={() => save({ stat: !!GA, mkt: !!META })}>Alle akzeptieren</button>
+        <button type='button' className='yes' onClick={() => save(all)}>Alle akzeptieren</button>
       </div>
       <div className='consent-l'><a href='/datenschutz'>Datenschutz</a> · <a href='/impressum'>Impressum</a></div>
     </div>
