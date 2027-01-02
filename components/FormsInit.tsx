@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { gaEvent } from '@/lib/ga';
 
 // Anfragen gehen an unseren eigenen Server (/api/anfrage), der sie per E-Mail an info@autopartner-hagen.de schickt.
 const ENDPOINT = '/api/anfrage';
@@ -86,6 +87,7 @@ export default function FormsInit() {
         if (r.ok && j.ok) {
           show(thanks, true);
           metaTrack('Lead');
+          gaEvent('generate_lead', { form_name: title });
           f.reset();
         } else show(FAIL);
       } catch {
