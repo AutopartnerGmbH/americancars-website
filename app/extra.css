@@ -322,6 +322,8 @@ section.s-b{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%);margin-top:-36px;p
 .galnav.prev{left:10px}.galnav.next{right:10px}
 .galnav:hover{border-color:var(--yellow);color:var(--yellow)}
 .galcount{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:3px 9px;z-index:3}
+/* Ohne min-width:0 drueckt die Vorschauleiste die Seite am Handy auf ueber 3000 px Breite auf. */
+.galw{min-width:0}
 .thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
 .thumbs button{flex:0 0 88px;aspect-ratio:4/3;padding:0;background:#222326;border:2px solid transparent;cursor:pointer;opacity:.7}
 .thumbs button.on{border-color:var(--yellow);opacity:1}
